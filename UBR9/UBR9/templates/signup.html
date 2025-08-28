@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - Unbound3D</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    /* ===== Theme tokens (dark default) ===== */
+    :root{
+      --ubd-primary-1:#6a00ff;
+      --ubd-primary-2:#2b0059;
+      --ubd-accent-1:#a259ff;
+      --ubd-bg-outer:#0a0a0a;
+      --ubd-card:#000;
+      --ubd-form:#0f0f0f;
+      --ubd-text:#ffffff;
+      --ubd-muted:#a3a3a3;
+      --ubd-input:#6b7280;
+    }
+    .light-theme{
+      --ubd-primary-1:#A244FF;
+      --ubd-primary-2:#7C1FFF;
+      --ubd-accent-1:#7C1FFF;
+      --ubd-bg-outer:#f5f7fb;
+      --ubd-card:#ffffff;
+      --ubd-form:#ffffff;
+      --ubd-text:#1f2937;
+      --ubd-muted:#6b7280;
+      --ubd-input:#c7c9d1;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family:'Inter',system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--ubd-bg-outer);
+      color:var(--ubd-text);
+      transition:background .2s,color .2s;
+      animation: pageLoad 0.4s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes pageLoad {
+      0% {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== Shared auth shell (same as Sign In) ===== */
+    .auth-shell{
+      display:flex; width:min(1200px,100% - 2rem); height: auto; min-height: 700px;
+      margin-inline:auto; background:var(--ubd-card);
+      border-radius: 16px; overflow:hidden; position:relative;
+      box-shadow:0 10px 40px rgba(0,0,0,.55);
+      animation: slideInUp 0.4s ease-out 0.1s forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    @keyframes slideInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .auth-left{
+      width:42%;
+      background:linear-gradient(135deg,var(--ubd-primary-1),var(--ubd-primary-2));
+      color:#fff; padding:80px 50px;
+      display:flex; flex-direction:column; justify-content:center;
+      clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      position:relative; z-index:1; transition:background .2s;
+      animation: slideInLeft 0.4s ease-out 0.2s forwards;
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    @keyframes slideInLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .auth-left h1{font-size:28px;font-weight:800;margin:0 0 8px}
+    .auth-left p{color:#f1e9ff;opacity:.95; font-size:14px}
+
+    .auth-right{
+      position:absolute; right:0; top:0; bottom:0; width:62%;
+      background:var(--ubd-form); color:var(--ubd-text);
+      display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+      padding:30px 24px 30px 30px; z-index:3; transition:background .2s,color .2s;
+      border-left:1px solid rgba(255,255,255,.04);
+      overflow:auto;
+      animation: slideInRight 0.4s ease-out 0.3s forwards;
+      opacity: 0;
+      transform: translateX(30px);
+    }
+
+    @keyframes slideInRight {
+      0% {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .auth-right header{width:100%; max-width:620px; margin-bottom:6px}
+    .auth-right h2{font-size:24px;font-weight:800;margin-bottom:4px}
+    .auth-right p.lead{color:var(--ubd-muted); font-size:14px; margin-bottom:16px}
+
+    .ubd-field{margin-bottom:12px}
+    .ubd-label{display:block;font-size:12px;color:var(--ubd-muted);margin-bottom:4px}
+    .ubd-input, .ubd-select{
+      width:100%; padding:10px 12px; border-radius:8px;
+      background:rgba(31,41,55,.8); border:1px solid rgba(75,85,99,.5);
+      color:var(--ubd-text); outline:none; transition:border-color .2s, background .2s, color .2s;
+      font-size:14px;
+    }
+    .light-theme .ubd-input, .light-theme .ubd-select{
+      background:#dee2e6; border:1px solid rgba(184,164,202,.5); color:#1f2937;
+    }
+    .ubd-input:focus, .ubd-select:focus{border-color:var(--ubd-accent-1); box-shadow:0 0 0 3px rgba(162,89,255,.12)}
+    .ubd-hint{font-size:11px;color:var(--ubd-muted);margin-top:3px}
+
+    .row{display:grid; grid-template-columns:1fr; gap:12px}
+    @media(min-width: 768px){ .row{grid-template-columns:1fr 1fr} }
+
+    .ubd-btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+      width:100%; padding:10px 16px; font-weight:700; border:none; cursor:pointer;
+      color:#fff; border-radius:10px; font-size:14px;
+      background:linear-gradient(90deg,var(--ubd-accent-1),var(--ubd-primary-1));
+      transition:filter .2s, transform .05s, opacity .2s;
+    }
+    .ubd-btn:hover{filter:brightness(1.08)}
+    .ubd-btn:active{transform:translateY(1px)}
+    .ubd-btn[disabled]{opacity:.6; cursor:not-allowed}
+
+    .brand{ text-decoration:none; color:var(--ubd-text); font-weight:800 }
+    .brand .accent{ color:var(--ubd-accent-1) }
+
+    /* Theme Toggle Switch Styles */
+    .theme-toggle-container {
+        position: fixed;
+        top: 18px;
+        right: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px;
+        background: rgba(0, 0, 0, 0.7);
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(162, 68, 255, 0.3);
+        z-index: 1000;
+    }
+
+    .light-theme .theme-toggle-container {
+        background: rgba(255, 255, 255, 0.9);
+        border-color: rgba(162, 68, 255, 0.3);
+    }
+
+    .theme-label {
+        color: white;
+        font-weight: 500;
+        font-size: 12px;
+        margin-right: 8px;
+    }
+
+    .light-theme .theme-label {
+        color: #1f2937;
+    }
+
+    .theme-toggle-switch {
+        position: relative;
+        width: 50px;
+        height: 25px;
+        cursor: pointer;
+    }
+
+    .toggle-track {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        border-radius: 12.5px;
+        border: 2px solid #A244FF;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .light-theme .toggle-track {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border-color: #A244FF;
+    }
+
+    .toggle-thumb {
+        position: absolute;
+        top: 1px;
+        left: 1px;
+        width: 19px;
+        height: 19px;
+        background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        transform: translateX(0);
+    }
+
+    .light-theme .toggle-thumb {
+        transform: translateX(23px);
+    }
+
+    .sun-icon, .moon-icon {
+        font-size: 8px;
+        color: white;
+        position: absolute;
+        transition: opacity 0.3s ease;
+    }
+
+    .sun-icon {
+        opacity: 0;
+    }
+
+    .moon-icon {
+        opacity: 1;
+    }
+
+    .light-theme .sun-icon {
+        opacity: 1;
+    }
+
+    .light-theme .moon-icon {
+        opacity: 0;
+    }
+
+    @media (max-width: 920px){
+      .auth-shell{min-height:600px}
+      .auth-left{display:none}
+      .auth-right{position:relative; width:100%; padding:30px 24px}
+    }
+  </style>
+</head>
+<body class="grid place-items-center py-10 light-theme">
+
+  <!-- Theme toggle -->
+  <div class="theme-toggle-container">
+    <span class="theme-label">Theme</span>
+    <div class="theme-toggle-switch" onclick="toggleTheme()">
+      <div class="toggle-track">
+        <div class="toggle-thumb">
+          <i class="fas fa-sun sun-icon"></i>
+          <i class="fas fa-moon moon-icon"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-full">
+    <!-- Brand -->
+    <div class="text-center mb-4">
+      <a href="{{ url_for('index') }}" class="brand text-4xl">Unbound<span class="accent">3D</span></a>
+    </div>
+
+    <!-- Auth Shell -->
+    <section class="auth-shell">
+      <!-- Left panel -->
+      <aside class="auth-left">
+        <h1>CREATE ACCOUNT</h1>
+        <p>Join Unbound3D and start your 3D printing journey.</p>
+      </aside>
+
+      <!-- Right panel (Sign Up form) -->
+      <main class="auth-right">
+        <header>
+          <h2>Sign Up</h2>
+          <p class="lead">Fill in your details to create an account</p>
+        </header>
+
+        <form id="signupForm" class="w-full" style="max-width: 620px;">
+          <div class="row">
+            <div class="ubd-field">
+              <label class="ubd-label" for="name">Full Name *</label>
+              <input class="ubd-input" id="name" name="name" type="text" required placeholder="Enter your full name"/>
+            </div>
+            <div class="ubd-field">
+              <label class="ubd-label" for="designation">Designation</label>
+              <input class="ubd-input" id="designation" name="designation" type="text" placeholder="Your job title"/>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="ubd-field">
+              <label class="ubd-label" for="company">Company Name</label>
+              <input class="ubd-input" id="company" name="company" type="text" placeholder="Your company name"/>
+            </div>
+            <div class="ubd-field">
+              <label class="ubd-label" for="location">Location *</label>
+              <input class="ubd-input" id="location" name="location" type="text" required placeholder="City, Country"/>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="ubd-field">
+              <label class="ubd-label" for="purpose">Purpose *</label>
+              <select id="purpose" name="purpose" class="ubd-select" required>
+                <option value="">Select purpose</option>
+                <option value="personal">Personal</option>
+                <option value="industry">Industry</option>
+              </select>
+            </div>
+            <div class="ubd-field">
+              <label class="ubd-label" for="mobile">Mobile Number *</label>
+              <div class="grid grid-cols-[120px,1fr] gap-0">
+                <select id="country_code" name="country_code" class="ubd-select rounded-r-none">
+                  <option value="+91" selected>(IND) +91</option>
+                  <option value="+1">(US) +1</option>
+                  <option value="+44">(UK) +44</option>
+                  <option value="+61">(AUS) +61</option>
+                  <option value="+971">(UAE) +971</option>
+                </select>
+                <input id="mobile" name="mobile" class="ubd-input rounded-l-none border-l-0"
+                       type="tel" required pattern="[0-9]{10}" maxlength="10" minlength="10"
+                       placeholder="10-digit mobile"/>
+              </div>
+              <p class="ubd-hint">Enter a 10‑digit mobile number (without country code).</p>
+            </div>
+          </div>
+
+          <div class="ubd-field">
+            <label class="ubd-label" for="email">Email Address *</label>
+            <input class="ubd-input" id="email" name="email" type="email" required placeholder="you@example.com"/>
+          </div>
+
+          <div class="ubd-field">
+            <label class="ubd-label" for="password">Password *</label>
+            <div class="relative">
+              <input class="ubd-input pr-12" id="password" name="password" type="password" required placeholder="Create a strong password"/>
+              <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white">
+                <i id="passwordIcon" class="fas fa-eye"></i>
+              </button>
+            </div>
+            <p class="ubd-hint">Password must be at least 8 characters.</p>
+          </div>
+
+          <div class="flex items-start mb-2">
+            <input id="terms" type="checkbox" name="terms" required
+                   class="mt-1 h-4 w-4 text-violet-600 bg-transparent border-gray-500 rounded focus:ring-violet-500"/>
+            <label for="terms" class="ml-2 text-xs" style="color:var(--ubd-muted)">
+              I agree to the
+              <a href="/terms-and-conditions" style="color:var(--ubd-accent-1)">Terms & Conditions</a> and
+              <a href="/privacy-policy" style="color:var(--ubd-accent-1)">Privacy Policy</a>.
+            </label>
+          </div>
+
+          <button type="submit" class="ubd-btn mb-2">
+            <i class="fas fa-user-plus"></i><span>Create Account</span>
+          </button>
+
+          <p class="text-center mb-2 text-sm" style="color:var(--ubd-muted)">
+            Already have an account?
+            <a href="{{ url_for('signin') }}" style="color:var(--ubd-accent-1)">Sign in here</a>
+          </p>
+
+          <div class="text-center">
+            <a href="{{ url_for('index') }}" class="text-xs" style="color:var(--ubd-muted)">
+              <i class="fa-solid fa-arrow-left mr-1"></i>Back to Home
+            </a>
+          </div>
+        </form>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    // Theme
+    const body = document.body;
+    function toggleTheme() {
+        const isLightTheme = body.classList.contains('light-theme');
+        if (isLightTheme) {
+            body.classList.remove('light-theme');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            body.classList.add('light-theme');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+    function initTheme(){ 
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark') {
+            body.classList.remove('light-theme');
+        } else {
+            body.classList.add('light-theme');
+        }
+    }
+    initTheme();
+    initTheme();
+
+    // Password toggle
+    function togglePassword(){
+      const f = document.getElementById('password'), i = document.getElementById('passwordIcon');
+      if(f.type==='password'){ f.type='text'; i.className='fas fa-eye-slash'; } else { f.type='password'; i.className='fas fa-eye'; }
+    }
+
+    // Submit logic (kept from your page)
+    document.getElementById('signupForm').addEventListener('submit', async function(event){
+      event.preventDefault();
+      const form = event.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      if((data.password||'').length < 8){ alert('Password must be at least 8 characters.'); return; }
+      if(!/^\d{10}$/.test(data.mobile||'')){ alert('Enter a valid 10-digit mobile number.'); return; }
+
+      data.mobile = `${data.country_code}${data.mobile}`;
+
+      const btn = form.querySelector('button[type="submit"]');
+      const old = btn.innerHTML; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span> Creating Account...</span>'; btn.disabled = true;
+
+      try{
+        const res = await fetch('/api/register', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
+        const out = await res.json();
+        if(out.email){
+          localStorage.setItem('email', out.email);
+          window.location.href = `otp-verification?email=${encodeURIComponent(data.email)}`;
+        }else{
+          alert(out.message || 'Registration failed. Please try again.');
+          btn.innerHTML = old; btn.disabled = false;
+        }
+      }catch(err){
+        alert('An error occurred. Please try again.');
+        btn.innerHTML = old; btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

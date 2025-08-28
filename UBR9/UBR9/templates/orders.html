@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management - Unbound3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        /* ============================= */
+/* LIGHT THEME STYLES - TOP */
+/* ============================= */
+
+.light-theme {
+    background: #f8f9fa !important;
+    color: #1f2937 !important;
+}
+
+.light-theme .animated-bg {
+    background: linear-gradient(-45deg, #ffffff, #f8f9fa, #e9ecef, #dee2e6) !important;
+    background-size: 400% 400%;
+    animation: none !important;
+}
+
+.light-theme .feature-card,
+.light-theme .product-card {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    color: #1f2937 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .feature-card:hover,
+.light-theme .product-card:hover {
+    border-color: #A244FF !important;
+    box-shadow: 0 4px 12px rgba(162, 68, 255, 0.15) !important;
+}
+
+.light-theme .text-gray-300 {
+    color: #374151 !important;
+}
+
+.light-theme .text-gray-400 {
+    color: #6b7280 !important;
+}
+
+.light-theme .text-white {
+    color: #1f2937 !important;
+}
+
+.light-theme .bg-black {
+    background: #ffffff !important;
+}
+
+.light-theme .bg-gray-900 {
+    background: #f3f4f6 !important;
+}
+
+.light-theme .border-gray-800 {
+    border-color: #e5e7eb !important;
+}
+
+.light-theme .professional-btn {
+    background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+    border: 1px solid #A244FF !important;
+    color: #ffffff !important;
+}
+
+.light-theme .professional-btn:hover {
+    background: linear-gradient(135deg, #7C1FFF 0%, #5B21B6 100%) !important;
+    box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3) !important;
+}
+
+.light-theme .section-title,
+.light-theme h1 {
+    color: #1f2937 !important;
+    text-shadow: none !important;
+}
+
+.light-theme .section-subtitle {
+    color: #6b7280 !important;
+}
+
+.light-theme .stats-number,
+.light-theme .brand-3d {
+    color: #A244FF !important;
+    text-shadow: none !important;
+}
+
+.light-theme .nav-link {
+    color: #374151 !important;
+}
+
+.light-theme .nav-link:hover {
+    color: #A244FF !important;
+}
+
+.light-theme .text-green-400 {
+    color: #16a34a !important;
+}
+
+.light-theme .order-history-table th {
+    background: rgba(162, 68, 255, 0.1) !important;
+    color: #374151 !important;
+}
+
+.light-theme .order-history-table td {
+    color: #1f2937 !important;
+}
+
+.light-theme .order-history-table th,
+.light-theme .order-history-table td {
+    border-bottom-color: rgba(162, 68, 255, 0.2) !important;
+}
+
+.light-theme .particle {
+    background: #A244FF !important;
+}
+
+.light-theme * {
+    text-shadow: none !important;
+}
+
+.light-theme .input-field,
+.light-theme .select-field {
+    background: #dee2e6;
+    border: 1px solid rgba(184, 164, 202, 0.5);
+    transition: all 0.3s ease;
+}
+
+.light-theme .input-field:focus,
+.light-theme .select-field:focus {
+    border-color: #A244FF;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Filter controls styling for light theme */
+.light-theme #dateFilter,
+.light-theme #searchFilter {
+    background: #dee2e6 !important;
+    color: #000000 !important;
+    border: 1px solid #e5e7eb !important;
+}
+
+.light-theme #dateFilter:focus,
+.light-theme #searchFilter:focus {
+    border-color: #dee2e6 !important;
+    box-shadow: 0 0 0 3px rgba(162, 68, 255, 0.2) !important;
+}
+
+.light-theme #dateFilter option {
+    background: #dee2e6 !important;
+    color: #1f2937 !important;
+}
+
+.light-theme .sidebar {
+    background: #dee2e6 !important;
+    border-right: 1px solid #dee2e6 !important;
+}
+
+.light-theme .card {
+    background: #dee2e6 !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid #dee2e6;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .nav-item {
+    background: transparent !important;
+    border: none !important;
+    color: inherit !important;
+}
+
+.light-theme .nav-item:hover,
+.light-theme .nav-item.active {
+    background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+    border-color: #A244FF !important;
+    color: #ffffff !important;
+}
+
+.light-theme #statusFilter {
+    background: #dee2e6 !important;
+    color: #1f2937 !important;
+    border: 1px solid #d1d5db !important;
+}
+
+.light-theme #statusFilter:focus {
+    border-color: #A244FF !important;
+    box-shadow: 0 0 0 3px rgba(162, 68, 255, 0.1) !important;
+}
+
+.light-theme label[for="statusFilter"] {
+    color: #374151 !important;
+}
+
+.light-theme .table-container {
+    background: #dee2e6 !important;
+    border: 1px solid #e5e7eb !important;
+}
+
+.light-theme td {
+    color: #000000 !important;
+}
+
+.light-theme th {
+    color: #000000 !important;
+    background: rgba(162, 68, 255, 0.1) !important;
+}
+
+/* ============================= */
+/* DEFAULT / DARK THEME STYLES - BOTTOM */
+/* ============================= */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #000000;
+}
+
+.brand-3d {
+    color: #A244FF;
+}
+
+.card {
+    background: rgba(17, 24, 39, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(162, 68, 255, 0.2);
+}
+
+.professional-btn {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid #A244FF;
+    border-left: 4px solid #A244FF;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.sidebar {
+    background: rgba(17, 24, 39, 0.8);
+    border-right: 1px solid #000000;
+}
+
+.professional-btn:hover {
+    background: linear-gradient(135deg, #A244FF 0%, #1d4ed8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3);
+}
+
+.professional-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.nav-item {
+    background: transparent;
+    border: 1px solid transparent;
+    border-left: 4px solid transparent;
+    color: #9ca3af;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin: 4px 0;
+}
+
+.nav-item:hover {
+    background: rgba(162, 68, 255, 0.1);
+    border-color: rgba(162, 68, 255, 0.3);
+    border-left-color: #3b82f6;
+    color: white;
+    transform: translateX(5px);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-color: #A244FF;
+    border-left-color: #A244FF;
+    color: white;
+    transform: translateX(5px);
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-paid { background: #A244FF; color: #fff; }
+.status-printing { background: #8b5cf6; color: #fff; }
+.status-completed { background: #059669; color: #fff; }
+.status-delivered { background: #10b981; color: #fff; }
+.status-shipped { background: #f59e0b; color: #000; }
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 16px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.notification.error {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.order-history-table th,
+.order-history-table td {
+    padding: 16px 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.order-history-table th {
+    background: rgba(162, 68, 255, 0.12);
+    font-weight: 700;
+    color: #a5b4fc;
+    border-bottom: 2px solid #A244FF;
+}
+
+.order-history-table td {
+    color: #fff;
+    border-bottom: 1px solid rgba(162, 68, 255, 0.12);
+}
+
+.order-history-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Disable table row transitions and interactions */
+.order-history-table tbody tr {
+    transition: none !important;
+    cursor: default !important;
+}
+
+.order-history-table tbody tr:hover {
+    background-color: transparent !important;
+    transform: none !important;
+}
+
+.order-history-table tbody tr:active {
+    background-color: transparent !important;
+    transform: none !important;
+}
+
+@media (max-width: 900px) {
+    .order-history-table th,
+    .order-history-table td {
+        padding: 10px 6px;
+        font-size: 14px;
+    }
+}
+
+/* Theme Toggle Switch Styles */
+.theme-toggle-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.theme-label {
+    color: white;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.light-theme .theme-label {
+    color: #1f2937;
+}
+
+.theme-toggle-switch {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.toggle-track {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 15px;
+    border: 2px solid #A244FF;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.light-theme .toggle-track {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-color: #A244FF;
+}
+
+.toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    transform: translateX(0);
+}
+
+.light-theme .toggle-thumb {
+    transform: translateX(28px);
+}
+
+.sun-icon, .moon-icon {
+    font-size: 10px;
+    color: white;
+    position: absolute;
+    transition: opacity 0.3s ease;
+}
+
+.sun-icon {
+    opacity: 0;
+}
+
+.moon-icon {
+    opacity: 1;
+}
+
+.light-theme .sun-icon {
+    opacity: 1;
+}
+
+.light-theme .moon-icon {
+    opacity: 0;
+}
+
+.tab-btn {
+    padding: 10px 24px;
+    border-radius: 8px;
+    background: rgba(17, 24, 39, 0.8);
+    color: #9ca3af;
+    font-weight: 600;
+    border: 1px solid rgba(162, 68, 255, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.tab-btn.active, 
+.tab-btn:hover {
+    background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+    color: #ffffff;
+    border-color: #A244FF;
+}
+
+.light-theme .tab-btn {
+    background: #dee2e6 !important;
+    border: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+}
+
+.light-theme .tab-btn.active,
+.light-theme .tab-btn:hover {
+    background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+    color: #ffffff !important;
+    border-color: #A244FF !important;
+}
+
+.table-container {
+    background: rgba(17, 24, 39, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(162,68,255,0.2);
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(162,68,255,0.2);
+}
+
+th {
+    background: rgba(162,68,255,0.1);
+    font-weight: 600;
+    color: #9ca3af;
+}
+
+td {
+    color: white;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #A244FF 0%, #7C1FFF 100%);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.order-timeline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.timeline-step {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.timeline-step.completed {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.timeline-step.current {
+    background: rgba(162, 68, 255, 0.2);
+    color: #A244FF;
+}
+
+.timeline-step.pending {
+    background: rgba(156, 163, 175, 0.2);
+    color: #9ca3af;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Sidebar -->
+    <div class="fixed inset-y-0 left-0 w-64 sidebar">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="flex text-2xl items-center justify-center space-x-2 p-7">
+                <a href="{{ url_for('index') }}" class="text-3xl font-bold" style="text-decoration: none;">
+                    Unbound<span class="brand-3d">3D</span>
+                </a>
+            </div>
+            <!-- Navigation -->
+            <nav class="flex-1 p-8">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="{{ client_dashboard_url() }}" class="nav-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/projects" class="nav-item">
+                            <i class="fas fa-folder"></i>
+                            <span>My Projects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/upload" class="nav-item">
+                            <i class="fas fa-upload"></i>
+                            <span>Upload Files</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/orders" class="nav-item active">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/profile" class="nav-item">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/community" class="nav-item">
+                            <i class="fas fa-users"></i>
+                            <span>Community</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Theme Toggle Button -->
+                <div class="mt-6">
+                    <div class="theme-toggle-container">
+                        <span class="theme-label">Theme</span>
+                        <div class="theme-toggle-switch" onclick="toggleTheme()">
+                            <div class="toggle-track">
+                                <div class="toggle-thumb">
+                                    <i class="fas fa-sun sun-icon"></i>
+                                    <i class="fas fa-moon moon-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <div class="p-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium" id="userName">{{ user_name }}</p>
+                        <p class="text-sm text-gray-400">Client</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="mt-4 w-full bg-red-600 hover:bg-red-700 py-2 px-4 rounded-lg text-sm font-medium transition-colors">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="ml-64 p-8">
+        <div class="mb-8 flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold mb-1">Order Management</h1>
+                <p class="text-gray-400">Track your printing, completed, and delivered orders</p>
+            </div>
+        </div>
+        
+        <div class="py-2">
+            <!-- Tab Navigation -->
+            <div class="mb-6 flex space-x-4">
+                <button id="tab-printing" class="tab-btn" onclick="showTab('printing')">
+                    <i class="fas fa-print mr-2"></i>Printing
+                </button>
+                <button id="tab-completed" class="tab-btn" onclick="showTab('completed')">
+                    <i class="fas fa-check-circle mr-2"></i>Completed
+                </button>
+                <button id="tab-delivered" class="tab-btn" onclick="showTab('delivered')">
+                    <i class="fas fa-truck mr-2"></i>Delivered
+                </button>
+                <button id="tab-all" class="tab-btn active" onclick="showTab('all')">
+                    <i class="fas fa-list mr-2"></i>All Orders
+                </button>
+            </div>
+            
+            <!-- Filter Section  -->
+            <div class="mb-6 flex items-center gap-4">
+                <label for="dateFilter" class="text-gray-300 font-medium">Filter by Date:</label>
+                <select id="dateFilter" class="bg-gray-800 text-white px-3 py-2 rounded border border-gray-700 focus:outline-none" onchange="applyFilters()">
+                    <option value="">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                    <option value="quarter">Last 3 Months</option>
+                </select>
+                
+                <label for="searchFilter" class="text-gray-300 font-medium ml-4">Search:</label>
+                <input type="text" id="searchFilter" placeholder="Project name or ID..." 
+                       class="bg-gray-800 text-white px-3 py-2 rounded border border-gray-700 focus:outline-none focus:border-purple-500" 
+                       onkeyup="applyFilters()">
+            </div>
+            
+            <!-- Loading State -->
+            <div id="loading" class="hidden text-center py-12">
+                <i class="fas fa-spinner fa-spin text-4xl text-purple-500 mb-4"></i>
+                <p class="text-gray-400">Loading orders...</p>
+            </div>
+            
+            <!-- Error State -->
+            <div id="error" class="hidden text-center py-12 text-red-400">
+                <i class="fas fa-exclamation-triangle text-4xl mb-4"></i>
+                <p>Failed to load orders. Please try again later.</p>
+            </div>
+            
+            <!-- Orders Table -->
+            <div id="orders-table-container" class="table-container">
+                <table class="order-history-table">
+                    <thead>
+                        <tr>
+                            <th>Project Details</th>
+                            <th>Order Info</th>
+                            <th>Status & Progress</th>
+                            <th>Timeline</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body">
+                        <!-- Orders will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-12">
+                <i class="fas fa-inbox text-6xl text-gray-400 mb-6"></i>
+                <h3 class="text-xl font-bold mb-2">No Orders Found</h3>
+                <p class="text-gray-400 mb-6">No orders match your current filter criteria.</p>
+                <a href="/projects" class="professional-btn">
+                    <i class="fas fa-plus mr-2"></i>View Projects
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="card p-8 rounded-lg max-w-2xl w-full mx-4 max-h-96 overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">Order Details</h3>
+                <button onclick="closeOrderModal()" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="orderModalContent">
+                <!-- Order details will be populated here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script>
+        let currentTab = 'all';
+        let allOrders = [];
+        let filteredOrders = [];
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Fetch orders from backend
+        async function fetchOrders() {
+            try {
+                console.log('Fetching orders from /api/orders...');
+                const response = await fetch('/api/orders');
+                console.log('Response status:', response.status);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Orders data:', data);
+                    return data.orders || [];
+                } else {
+                    const errorText = await response.text();
+                    console.error('Failed to fetch orders:', errorText);
+                    throw new Error('Failed to fetch orders: ' + response.status);
+                }
+            } catch (error) {
+                console.error('Error fetching orders:', error);
+                throw error;
+            }
+        }
+        
+        // Load and render orders
+        async function loadOrders() {
+            const loading = document.getElementById('loading');
+            const error = document.getElementById('error');
+            const tableContainer = document.getElementById('orders-table-container');
+            const emptyState = document.getElementById('empty-state');
+            
+            console.log('Starting loadOrders...');
+            loading.classList.remove('hidden');
+            error.classList.add('hidden');
+            tableContainer.classList.add('hidden');
+            emptyState.classList.add('hidden');
+            
+            try {
+                console.log('About to fetch orders...');
+                allOrders = await fetchOrders();
+                console.log('Fetched orders:', allOrders);
+                console.log('Number of orders:', allOrders.length);
+                loading.classList.add('hidden');
+                
+                if (allOrders.length === 0) {
+                    console.log('No orders found, showing empty state');
+                    emptyState.classList.remove('hidden');
+                } else {
+                    console.log('Orders found, applying filters...');
+                    applyFilters();
+                }
+            } catch (err) {
+                console.error('Error in loadOrders:', err);
+                loading.classList.add('hidden');
+                error.classList.remove('hidden');
+            }
+        }
+        
+        // Apply filters and render orders
+        function applyFilters() {
+            console.log('applyFilters called, currentTab:', currentTab);
+            console.log('allOrders:', allOrders);
+            
+            const dateFilterElement = document.getElementById('dateFilter');
+            const searchFilterElement = document.getElementById('searchFilter');
+            
+            const dateFilter = dateFilterElement ? dateFilterElement.value : '';
+            const searchFilter = searchFilterElement ? searchFilterElement.value.toLowerCase() : '';
+            
+            console.log('dateFilter:', dateFilter, 'searchFilter:', searchFilter);
+            
+            // Start with all orders
+            let filtered = [...allOrders];
+            console.log('Starting with orders:', filtered.length);
+            
+            // Filter by tab (status)
+            if (currentTab !== 'all') {
+                console.log('Filtering by tab:', currentTab);
+                filtered = filtered.filter(order => {
+                    const matches = order.status.toLowerCase() === currentTab;
+                    console.log(`Order ${order.project_id} status ${order.status} matches ${currentTab}:`, matches);
+                    return matches;
+                });
+            } else {
+                // For "all" tab, show paid, printing, completed, delivered
+                console.log('Showing all orders (paid, printing, completed, delivered)');
+                filtered = filtered.filter(order => {
+                    const validStatuses = ['paid', 'printing', 'completed', 'delivered'];
+                    const matches = validStatuses.includes(order.status.toLowerCase());
+                    console.log(`Order ${order.project_id} status ${order.status} is valid:`, matches);
+                    return matches;
+                });
+            }
+            
+            console.log('After status filter:', filtered.length);
+            
+            // Filter by date
+            if (dateFilter) {
+                const now = new Date();
+                const filterDate = new Date();
+                
+                switch (dateFilter) {
+                    case 'today':
+                        filterDate.setHours(0, 0, 0, 0);
+                        break;
+                    case 'week':
+                        filterDate.setDate(now.getDate() - 7);
+                        break;
+                    case 'month':
+                        filterDate.setMonth(now.getMonth() - 1);
+                        break;
+                    case 'quarter':
+                        filterDate.setMonth(now.getMonth() - 3);
+                        break;
+                }
+                
+                filtered = filtered.filter(order => {
+                    const orderDate = new Date(order.updated_at || order.created_at);
+                    return orderDate >= filterDate;
+                });
+            }
+            
+            // Filter by search
+            if (searchFilter) {
+                filtered = filtered.filter(order => 
+                    order.project_name.toLowerCase().includes(searchFilter) ||
+                    order.project_id.toString().includes(searchFilter)
+                );
+            }
+            
+            filteredOrders = filtered;
+            renderOrders();
+        }
+        
+        // Render orders table
+        function renderOrders() {
+            const tableContainer = document.getElementById('orders-table-container');
+            const emptyState = document.getElementById('empty-state');
+            const tableBody = document.getElementById('orders-table-body');
+            
+            if (filteredOrders.length === 0) {
+                tableContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            
+            tableContainer.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            
+            tableBody.innerHTML = '';
+            
+            filteredOrders.forEach(order => {
+                const row = createOrderRow(order);
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Create order row
+        function createOrderRow(order) {
+            const row = document.createElement('tr');
+            row.className = 'hover:bg-gray-800 transition-colors';
+            
+            // Calculate progress
+            const progress = getOrderProgress(order.status);
+            
+            // Timeline steps
+            const timeline = getOrderTimeline(order.status);
+            
+            row.innerHTML = `
+                <td>
+                    <div class="flex flex-col">
+                        <div class="font-semibold text-white">${order.project_name}</div>
+                        <div class="text-sm text-gray-400">ID: ${order.project_id}</div>
+                        <div class="text-sm text-gray-400">${order.file_count || 0} files</div>
+                        <div class="text-xs text-gray-500 mt-1">
+                            Created: ${formatDate(order.created_at)}
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="flex flex-col">
+                        <div class="text-sm text-gray-300">
+                            <strong>Payment:</strong> ${formatDate(order.payment_date)}
+                        </div>
+                        <div class="text-sm text-gray-300">
+                            <strong>Purpose:</strong> ${order.purpose || 'General'}
+                        </div>
+                        <div class="text-sm text-gray-300">
+                            <strong>Consultation:</strong> ${order.consultation ? 'Yes' : 'No'}
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="flex flex-col">
+                        <span class="status-badge status-${order.status.toLowerCase()} mb-2">
+                            ${order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                        </span>
+                        <div class="progress-bar mb-1">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                        <div class="text-xs text-gray-400">${progress}% Complete</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="order-timeline">
+                        ${timeline}
+                    </div>
+                </td>
+                <td>
+                    <div class="font-semibold text-green-400">
+                        ₹${order.amount || 0}
+                    </div>
+                </td>
+                <td>
+                    <div class="flex flex-col gap-2">
+                        <button onclick="viewOrderDetails('${order.project_id}')" 
+                                class="professional-btn text-xs px-3 py-1">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        ${getActionButtons(order)}
+                    </div>
+                </td>
+            `;
+            
+            return row;
+        }
+        
+        // Get order progress percentage
+        function getOrderProgress(status) {
+            const progressMap = {
+                paid: 25,
+                printing: 50,
+                completed: 75,
+                delivered: 100
+            };
+            return progressMap[status.toLowerCase()] || 0;
+        }
+        
+        // Get order timeline
+        function getOrderTimeline(status) {
+            const steps = [
+                { key: 'paid', label: 'Paid', icon: 'fas fa-credit-card' },
+                { key: 'printing', label: 'Printing', icon: 'fas fa-print' },
+                { key: 'completed', label: 'Completed', icon: 'fas fa-check' },
+                { key: 'delivered', label: 'Delivered', icon: 'fas fa-truck' }
+            ];
+            
+            const currentStatus = status.toLowerCase();
+            const currentIndex = steps.findIndex(step => step.key === currentStatus);
+            
+            return steps.map((step, index) => {
+                let className = 'timeline-step ';
+                if (index < currentIndex) {
+                    className += 'completed';
+                } else if (index === currentIndex) {
+                    className += 'current';
+                } else {
+                    className += 'pending';
+                }
+                
+                return `<div class="${className}">
+                    <i class="${step.icon}"></i>
+                    <span>${step.label}</span>
+                </div>`;
+            }).join('');
+        }
+        
+        // Get action buttons based on status
+        function getActionButtons(order) {
+            const status = order.status.toLowerCase();
+            
+            if (status === 'completed') {
+                return `<button onclick="markAsDelivered('${order.project_id}')" 
+                               class="professional-btn text-xs px-3 py-1 bg-green-600">
+                    <i class="fas fa-truck"></i> Mark Delivered
+                </button>`;
+            }
+            
+            if (status === 'delivered') {
+                return `<button onclick="downloadInvoice('${order.project_id}')" 
+                               class="professional-btn text-xs px-3 py-1">
+                    <i class="fas fa-download"></i> Invoice
+                </button>`;
+            }
+            
+            return '';
+        }
+        
+        // Format date
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        // Show tab
+        function showTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            
+            currentTab = tab;
+            applyFilters();
+        }
+        
+        // View order details
+        async function viewOrderDetails(projectId) {
+            try {
+                const response = await fetch(`/api/project-details?project_id=${projectId}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    showOrderModal(data);
+                } else {
+                    showNotification('Failed to load order details', 'error');
+                }
+            } catch (error) {
+                showNotification('Error loading order details', 'error');
+            }
+        }
+        
+        // Show order modal
+        function showOrderModal(orderData) {
+            const modal = document.getElementById('orderModal');
+            const content = document.getElementById('orderModalContent');
+            
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold mb-3">Project Information</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Name:</strong> ${orderData.project_name}</p>
+                            <p><strong>ID:</strong> ${orderData.project_id}</p>
+                            <p><strong>Purpose:</strong> ${orderData.purpose || 'General'}</p>
+                            <p><strong>Description:</strong> ${orderData.description || 'N/A'}</p>
+                            <p><strong>Files:</strong> ${orderData.file_count || 0}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-3">Order Details</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Status:</strong> 
+                                <span class="status-badge status-${orderData.status.toLowerCase()}">
+                                    ${orderData.status}
+                                </span>
+                            </p>
+                            <p><strong>Amount:</strong> ₹${orderData.amount || 0}</p>
+                            <p><strong>Payment Date:</strong> ${formatDate(orderData.payment_date)}</p>
+                            <p><strong>Consultation:</strong> ${orderData.consultation ? 'Yes' : 'No'}</p>
+                        </div>
+                    </div>
+                </div>
+                ${orderData.files && orderData.files.length > 0 ? `
+                    <div class="mt-6">
+                        <h4 class="font-semibold mb-3">Files</h4>
+                        <div class="max-h-40 overflow-y-auto">
+                            <div class="grid grid-cols-1 gap-2">
+                                ${orderData.files.map(file => `
+                                    <div class="flex justify-between items-center p-2 bg-gray-800 rounded">
+                                        <span class="text-sm">${file.filename}</span>
+                                        <span class="text-xs text-gray-400">${file.print_type || 'N/A'}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                ` : ''}
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+        
+        // Close order modal
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+        }
+        
+        // Mark as delivered
+        async function markAsDelivered(projectId) {
+            if (!confirm('Mark this order as delivered?')) return;
+            
+            try {
+                const response = await fetch('/api/mark-delivered', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ project_id: projectId })
+                });
+                
+                if (response.ok) {
+                    showNotification('Order marked as delivered', 'success');
+                    loadOrders();
+                } else {
+                    showNotification('Failed to update order status', 'error');
+                }
+            } catch (error) {
+                showNotification('Error updating order status', 'error');
+            }
+        }
+        
+        // Download invoice
+        function downloadInvoice(projectId) {
+            window.open(`/api/download-invoice?project_id=${projectId}`, '_blank');
+        }
+        
+        // Toggle theme
+        function toggleTheme() {
+            const body = document.body;
+            
+            if (body.classList.contains('light-theme')) {
+                body.classList.remove('light-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const body = document.body;
+            
+            if (savedTheme === 'light') {
+                body.classList.add('light-theme');
+            } else {
+                body.classList.remove('light-theme');
+            }
+        }
+        
+        // Logout
+        function logout() {
+            fetch('/api/logout', { method: 'POST' })
+                .then(() => {
+                    window.location.href = '/';
+                })
+                .catch(() => {
+                    window.location.href = '/';
+                });
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Orders page loaded - DOMContentLoaded fired');
+            console.log('Current URL:', window.location.href);
+            loadTheme();
+            console.log('About to call loadOrders...');
+            loadOrders();
+            
+            // Update user name if available
+            const userName = sessionStorage.getItem('userName');
+            if (userName) {
+                document.getElementById('userName').textContent = userName;
+            }
+            console.log('DOMContentLoaded initialization complete');
+        });
+    </script>
+</body>
+</html>

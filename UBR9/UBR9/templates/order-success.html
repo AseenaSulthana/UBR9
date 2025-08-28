@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Success - Unbound3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* THEME: #A244FF as primary accent, gradients, backgrounds, borders, hovers, etc. */
+        
+        .light-theme {
+            background: #f8f9fa !important;
+            color: #1f2937 !important;
+        }
+        
+        .light-theme .product-card {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            color: #1f2937 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .light-theme .product-card:hover {
+            border-color: #A244FF !important;
+            box-shadow: 0 4px 12px rgba(162, 68, 255, 0.15) !important;
+        }
+        
+        .light-theme .text-gray-300 {
+            color: #374151 !important;
+        }
+        
+        .light-theme .text-gray-400 {
+            color: #6b7280 !important;
+        }
+        
+        .light-theme .text-white {
+            color: #1f2937 !important;
+        }
+        
+        .light-theme .bg-black {
+            background: #ffffff !important;
+        }
+        
+        .light-theme .bg-gray-900 {
+            background: #f3f4f6 !important;
+        }
+        
+        .light-theme .border-gray-800 {
+            border-color: #e5e7eb !important;
+        }
+        
+        .light-theme .professional-btn {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+            border: 1px solid #A244FF !important;
+            color: #ffffff !important;
+        }
+        
+        .light-theme .professional-btn:hover {
+            background: linear-gradient(135deg, #7C1FFF 0%, #5B21B6 100%) !important;
+            box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3) !important;
+        }
+        
+        .light-theme .card {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            color: #1f2937 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .brand-3d {
+            color: #3b82f6;
+        }
+        
+        .success-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .professional-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #3b82f6;
+            border-left: 4px solid #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .professional-btn:hover {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .success-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #3b82f6;
+            border-left: 4px solid #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .success-btn.active {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-color: #10b981;
+            border-left-color: #10b981;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.7), 0 0 20px rgba(16, 185, 129, 0.5); /* Glow effect */
+            transform: translateY(-2px);
+        }
+
+        .success-btn:hover:not(.active) {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        @keyframes successPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .celebration-text {
+            animation: celebrationBounce 1s ease-in-out;
+        }
+        
+        @keyframes celebrationBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="animated-bg text-white min-h-screen">
+    <!-- Header -->
+    <header class="relative z-10 px-4 py-6">
+        <nav class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex justify-center space-x-2">
+                <a href="{{ url_for('index') }}" class="text-2xl font-bold" style="text-decoration: none;">
+                    Unbound<span class="brand-3d">3D</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Success Section -->
+    <section class="relative z-7 px-3 py-15">
+        <div class="max-w-2xl mx-auto text-center">
+            <!-- Success Animation -->
+            <div class="success-icon mb-8">
+                <div class="w-32 h-32 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-check text-white text-6xl"></i>
+                </div>
+            </div>
+            
+            <!-- Add a placeholder for project_id -->
+            <div class="text-center mt-8">
+                <h2 class="text-2xl font-bold mb-4">Order Successful!</h2>
+                <p>Your payment was successful for Project ID: <span id="project-id"></span></p>
+            </div>
+            
+            <!-- Add a placeholder for payment message -->
+            <div class="text-center mt-4">
+                <p id="payment-message" class="text-lg font-semibold text-green-400"></p>
+            </div>
+            
+            <!-- Success Message -->
+            <div class="success-card p-8 rounded-2xl mb-8">
+                <h1 class="celebration-text text-4xl font-bold mb-4 text-green-400">
+                    🎉 Payment Successful! 🎉
+                </h1>
+                <p class="text-xl mb-6 text-gray-300">
+                    Thank you for your order! Your payment has been processed successfully.
+                </p>
+                <!-- Order Details removed for generic page -->
+                
+                <!-- What's Next -->
+                <div class="text-left mb-6">
+                    <h3 class="text-lg font-semibold mb-3">What happens next?</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold">1</span>
+                            </div>
+                            <p class="text-gray-300">You'll receive an order confirmation email within 5 minutes</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold">2</span>
+                            </div>
+                            <p class="text-gray-300">You can track your order progress in your dashboard</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-xs font-bold">3</span>
+                            </div>
+                            <p class="text-gray-300">We'll notify you when your order is ready for delivery</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/client-main" class="professional-btn justify-center">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Return to Dashboard
+                    </a>
+                    <a href="/upload" class="professional-btn justify-center">
+                    <i class="fas fa-print"></i>
+                    Print More!
+                </a>
+                </div>
+            </div>
+            
+            <!-- Additional Information -->
+            <div class="text-center text-gray-400">
+                <p class="mb-2">Need help? Contact our support team</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="mailto:support@unbound3d.com" class="hover:text-blue-400 transition-colors">
+                        <i class="fas fa-envelope mr-2"></i>
+                        support@unbound3d.com
+                    </a>
+                    <a href="tel:+917558150570" class="hover:text-blue-400 transition-colors">
+                        <i class="fas fa-phone mr-2"></i>
+                        +91 7558150570
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        // Trigger confetti celebration
+        function celebrate() {
+            // Multiple confetti bursts
+            const duration = 3000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+            
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+            
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+                
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+                
+                const particleCount = 50 * (timeLeft / duration);
+                
+                // Left side
+                confetti(Object.assign({}, defaults, {
+                    particleCount,
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }
+                }));
+                
+                // Right side
+                confetti(Object.assign({}, defaults, {
+                    particleCount,
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
+                }));
+            }, 250);
+        }
+            // Toggle button state
+            document.getElementById('dashboardButton').addEventListener('click', function() {
+                this.classList.toggle('active');
+                if (this.classList.contains('active')) {
+                    showNotification('Dashboard activated with glow!', 'success');
+                } else {
+                    showNotification('Glow deactivated.', 'success');
+                }
+                // Optional: Navigate to dashboard (if needed)
+                showSection('dashboard');
+            });
+        
+        // Load order details
+        function loadOrderDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('order_id');
+            
+            if (orderId) {
+                document.getElementById('project_id').textContent = `UB3D-${orderId}`;
+            } else {
+                document.getElementById('project_id').textContent = 'UB3D-' + Date.now().toString().slice(-6);
+            }
+            
+            // Set current date
+            const now = new Date();
+            document.getElementById('orderDate').textContent = now.toLocaleDateString('en-IN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrderDetails();
+            
+            // Start celebration after a short delay
+            setTimeout(() => {
+                celebrate();
+            }, 500);
+        });
+
+        // Extract project_id from URL and display it
+        const params = new URLSearchParams(window.location.search);
+        const projectId = params.get('project_id');
+        if (projectId) {
+            document.getElementById('project-id').textContent = projectId;
+        }
+
+        // Fetch project amount and show payment message
+        (async function() {
+            const params = new URLSearchParams(window.location.search);
+            const projectId = params.get('project_id');
+            if (projectId) {
+                const res = await fetch(`/api/projects?project_id=${encodeURIComponent(projectId)}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    const project = (data.projects || []).find(p => p.project_id === projectId);
+                    if (project && project.amount !== undefined) {
+                        const amount = project.amount;
+                        const ub_coins = Math.floor(amount / 100);
+                        document.getElementById('payment-message').textContent = `🎉 Thank you for your payment of ₹${amount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}!\nYou've earned 🪙 ${ub_coins} UB Coins 🎁 which can be used for future discounts or rewards.`;
+                    }
+                }
+            }
+        })();
+    </script>
+</body>
+</html>

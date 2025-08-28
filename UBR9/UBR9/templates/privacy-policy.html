@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy - Unbound3D</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .animated-bg {
+      background: linear-gradient(-45deg, #000000, #111111, #1a1a1a, #0a0a0a);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    .brand-3d {
+      color: #A244FF;
+    }
+    /* THEME: #A244FF as primary accent, gradients, backgrounds, borders, hovers, etc. */
+    
+    .light-theme {
+        background: #dee2e6 !important;
+        color: #1f2937 !important;
+    }
+    
+    .light-theme .product-card {
+        background: #ffffff !important;
+        border: 1px solid #e5e7eb !important;
+        color: #1f2937 !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .light-theme .product-card:hover {
+        border-color: #A244FF !important;
+        box-shadow: 0 4px 12px rgba(162, 68, 255, 0.15) !important;
+    }
+    
+    .light-theme .text-gray-300 {
+        color: #374151 !important;
+    }
+    
+    .light-theme .text-gray-400 {
+        color: #6b7280 !important;
+    }
+    
+    .light-theme .text-white {
+        color: #1f2937 !important;
+    }
+    
+    .light-theme .bg-black {
+        background: #ffffff !important;
+    }
+    
+    .light-theme .bg-gray-900 {
+        background: #f3f4f6 !important;
+    }
+    
+    .light-theme .border-gray-800 {
+        border-color: #e5e7eb !important;
+    }
+    
+    .light-theme .professional-btn {
+        background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+        border: 1px solid #A244FF !important;
+        color: #ffffff !important;
+    }
+    
+    .light-theme .professional-btn:hover {
+        background: linear-gradient(135deg, #7C1FFF 0%, #5B21B6 100%) !important;
+        box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3) !important;
+    }
+    
+    .light-theme .card {
+        background: #ffffff !important;
+        border: 1px solid #e5e7eb !important;
+        color: #1f2937 !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body class="animated-bg text-white min-h-screen light-theme">
+
+  <header class="fixed z-50 px-4 py-6 w-full top-0 bg-black bg-opacity-50 backdrop-blur-md shadow-md">
+        <nav class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <a href="{{ url_for('index') }}" class="text-2xl font-bold" style="text-decoration: none;">
+                    Unbound<span class="brand-3d">3D</span>
+                </a>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8">
+                <div class="flex items-center space-x-2 group">
+                    <i class="fas fa-arrow-left text-purple-400 group-hover:text-white transition-colors"></i>
+                    <a href="{{ url_for('signup') }}" class="nav-link font-medium text-purple-400 group-hover:text-violet-800 transition-colors">
+                        Back to Sign up
+                    </a>
+                </div>
+                
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="p-2 rounded-lg hover:bg-gray-900 transition-all duration-300" onclick="toggleTheme()" title="Toggle Theme">
+                    <i id="themeIcon" class="fas fa-sun text-lg"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+  <section class="relative z-10 px-4 py-20 mt-16">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-4xl font-bold text-center mb-10">Privacy Policy</h1>
+
+      <div class="space-y-6 text-gray-300">
+        <p><strong>Effective Date:</strong> July 4, 2025</p>
+
+        <p>
+          At Unbound3D, your privacy matters. This policy explains how we collect, store, and use your information in compliance with the Information Technology Act, 2000 and SPDI Rules, 2011.
+        </p>
+
+        <h2 class="text-xl font-semibold text-purple-400">1. Information We Collect</h2>
+        <ul class="list-disc list-inside ml-5">
+          <li><strong>Personal:</strong> Name, email, phone, address, company info, login credentials</li>
+          <li><strong>Technical:</strong> IP, browser, cookies, device metadata</li>
+          <li><strong>Content:</strong> 3D files, STL/STEP uploads, drawings</li>
+        </ul>
+
+        <h2 class="text-xl font-semibold text-purple-400">2. Purpose of Data Collection</h2>
+        <ul class="list-disc list-inside ml-5">
+          <li>Order processing & delivery</li>
+          <li>Customer support</li>
+          <li>Shipping, billing, and performance optimization</li>
+          <li>Legal & tax compliance</li>
+        </ul>
+
+        <h2 class="text-xl font-semibold text-purple-400">3. File Confidentiality</h2>
+        <p>Files are stored securely with encryption and restricted access. No file is shared without explicit consent. Files are deleted post-retention or on request.</p>
+
+        <h2 class="text-xl font-semibold text-purple-400">4. Data Storage & Security</h2>
+        <ul class="list-disc list-inside ml-5">
+          <li>Data is encrypted in transit (HTTPS) and at rest</li>
+          <li>Only authorized personnel have access</li>
+          <li>System integrity is regularly audited</li>
+        </ul>
+
+        <h2 class="text-xl font-semibold text-purple-400">5. Data Sharing</h2>
+        <p>We never sell or rent data. Data is only shared when:</p>
+        <ul class="list-disc list-inside ml-5">
+          <li>Shipping or delivery is required</li>
+          <li>Handled via secure payment gateways</li>
+          <li>Requested by Indian legal authorities</li>
+        </ul>
+
+        <h2 class="text-xl font-semibold text-purple-400">6. User Rights</h2>
+        <p>You can request access, correction, or deletion of your personal data, subject to order history & tax regulations.</p>
+
+        <h2 class="text-xl font-semibold text-purple-400">7. Children’s Privacy</h2>
+        <p>Our services are not intended for users under 18. We do not knowingly collect data from minors.</p>
+
+        <h2 class="text-xl font-semibold text-purple-400">8. Changes to this Policy</h2>
+        <p>We may update this policy. The latest version will always be posted on our website.</p>
+
+        <h2 class="text-xl font-semibold text-purple-400">9. Contact Us</h2>
+        <p>
+          <strong>Email:</strong> admin@unbound3d.com<br>
+          <strong>Phone:</strong> +91-7558150570<br>
+          <strong>Address:</strong> Indiranagar, Bangalore, Karnataka - 560038
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="relative z-10 px-4 py-12 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto text-center">
+      <div class="flex items-center justify-center space-x-2 mb-4">
+      <span class="text-xl font-bold">Unbound<span class="brand-3d">3D</span></span>
+    </div>
+    <p class="text-gray-500">&copy; 2025 Unbound3D powered by Indronovation Labs Pvt Ltd. All rights reserved.</p>
+  </footer>
+  </footer>
+
+  <script>
+    // Theme management
+    function toggleTheme() {
+        const body = document.body;
+        const themeIcon = document.getElementById('themeIcon');
+        const isLightTheme = body.classList.contains('light-theme');
+        
+        if (isLightTheme) {
+            // Switch to dark theme
+            body.classList.remove('light-theme');
+            themeIcon.className = 'fas fa-moon text-lg';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            // Switch to light theme
+            body.classList.add('light-theme');
+            themeIcon.className = 'fas fa-sun text-lg';
+            localStorage.setItem('theme', 'light');
+        }
+    }
+    
+    // Load saved theme on page load
+    function loadTheme() {
+        const savedTheme = localStorage.getItem('theme');
+        const body = document.body;
+        const themeIcon = document.getElementById('themeIcon');
+        
+        if (savedTheme === 'dark') {
+            body.classList.remove('light-theme');
+            themeIcon.className = 'fas fa-moon text-lg';
+        } else {
+            // Default to light theme
+            body.classList.add('light-theme');
+            themeIcon.className = 'fas fa-sun text-lg';
+        }
+    }
+    
+    // Initialize theme when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        loadTheme();
+    });
+  </script>
+</body>
+</html>

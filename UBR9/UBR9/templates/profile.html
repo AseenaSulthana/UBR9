@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Unbound3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #fff; /* default for dark */
+        }
+        
+        .light-theme {
+            background: #f8f9fa !important;
+            color: #1f2937 !important; /* override for light */
+        }
+
+        .animated-bg {
+            background: linear-gradient(-45deg, #000000,rgb(19, 18, 18),rgb(20, 20, 20), #0a0a0a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* THEME: #A244FF as primary accent, gradients, backgrounds, borders, hovers, etc. */
+        
+        .light-theme .product-card {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            color: #1f2937 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .light-theme .product-card:hover {
+            border-color: #A244FF !important;
+            box-shadow: 0 4px 12px rgba(162, 68, 255, 0.15) !important;
+        }
+        
+        .light-theme .text-gray-300 {
+            color: #374151 !important;
+        }
+        
+        .light-theme .text-gray-400 {
+            color: #6b7280 !important;
+        }
+        
+        .light-theme .text-white {
+            color: #1f2937 !important;
+        }
+        
+        .light-theme .bg-black {
+            background: #ffffff !important;
+        }
+        
+        .light-theme .bg-gray-900 {
+            background: #f3f4f6 !important;
+        }
+        
+        .light-theme .border-gray-800 {
+            border-color: #e5e7eb !important;
+        }
+        
+        .light-theme .professional-btn {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+            border: 1px solid #A244FF !important;
+            color: #ffffff !important;
+        }
+        
+        .light-theme .professional-btn:hover {
+            background: linear-gradient(135deg, #7C1FFF 0%, #5B21B6 100%) !important;
+            box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3) !important;
+        }
+        
+        .light-theme .card {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            color: #1f2937 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .light-theme .nav-item {
+            background: transparent !important;
+            border: none !important;
+            color: inherit !important;
+        }
+        
+        .light-theme .nav-item:hover,
+        .light-theme .nav-item.active {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+            border-color: #A244FF !important;
+            color: #ffffff !important;
+            transform: translateX(5px) !important;
+        }
+
+        /* Light theme form styling */
+        .light-theme .form-section {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            color: #1f2937 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .light-theme .input-field {
+            background: #f9fafb !important;
+            border: 1px solid #d1d5db !important;
+            color: #1f2937 !important;
+        }
+
+        .light-theme .input-field:focus {
+            border-color: #A244FF !important;
+            box-shadow: 0 0 0 3px rgba(162, 68, 255, 0.1) !important;
+        }
+
+        .light-theme .form-group label {
+            color: #374151 !important;
+        }
+
+        .light-theme h2 {
+            color: #1f2937 !important;
+        }
+
+        .light-theme h3 {
+            color: #1f2937 !important;
+        }
+
+        .light-theme h4 {
+            color: #1f2937 !important;
+        }
+
+        /* Light theme for nested form containers */
+        .light-theme .bg-gray-800 {
+            background: #d8dbdf !important;
+            border: 1px solid #e2e8f0 !important;
+            color: #1f2937 !important;
+        }
+
+        /* Profile page specific light theme overrides */
+        .light-theme .bg-gray-50 {
+            background: #f8f9fa !important;
+        }
+
+        .light-theme .bg-white {
+            background: #ffffff !important;
+            color: #1f2937 !important;
+        }
+
+        .light-theme .bg-gray-200 {
+            background: #e5e7eb !important;
+        }
+
+        .light-theme .bg-gray-700 {
+            background: #d1d5db !important;
+        }
+
+        /* Input field styling for light theme */
+        .light-theme input[type="text"],
+        .light-theme input[type="email"],
+        .light-theme input[type="tel"],
+        .light-theme select {
+            background: #f9fafb !important;
+            color: #1f2937 !important;
+            border: 1px solid #d1d5db !important;
+        }
+
+        .light-theme input[type="text"]:focus,
+        .light-theme input[type="email"]:focus,
+        .light-theme input[type="tel"]:focus,
+        .light-theme select:focus {
+            background: #ffffff !important;
+            border-color: #f97316 !important;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1) !important;
+        }
+
+        /* Button styling for light theme */
+        .light-theme button[type="submit"] {
+            background: #f97316 !important;
+            color: #ffffff !important;
+        }
+
+        .light-theme button[type="submit"]:hover {
+            background: #ea580c !important;
+        }
+
+        .light-theme button[type="button"] {
+            background: #ffffff !important;
+            color: #374151 !important;
+            border: 1px solid #d1d5db !important;
+        }
+
+        .light-theme button[type="button"]:hover {
+            background: #f9fafb !important;
+        }
+
+        /* Fixed profile page - no scroll */
+        .profile-main-content {
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .profile-container {
+            max-height: calc(100vh - 64px);
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .profile-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .profile-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Profile photo styling */
+        .profile-photo-container {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .profile-photo-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3);
+        }
+
+        .light-theme .profile-photo-container {
+            border-color: #A244FF !important;
+        }
+
+        .upload-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: rgba(162, 68, 255, 0.3);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .upload-progress.active {
+            transform: scaleX(1);
+        }
+
+        .brand-3d {
+            color: #A244FF;
+        }
+        
+        .sidebar {
+            background: rgba(17, 24, 39, 0.8);
+            border-right: 1px solid #000000;
+        }
+        
+        .card {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(162,68,255,0.2);
+        }
+        
+        .professional-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #A244FF;
+            border-left: 4px solid #A244FF;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .professional-btn:hover {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+            box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .nav-item {
+            background: transparent;
+            border: 1px solid transparent;
+            border-left: 4px solid transparent;
+            color: #d1d5db;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            margin: 4px 0;
+            text-decoration: none;
+        }
+        
+        .nav-item:hover {
+            background: rgba(162,68,255,0.1);
+            border-color: rgba(162,68,255,0.3);
+            border-left-color: #A244FF;
+            color: #ffffff;
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-color: #A244FF;
+            border-left-color: #A244FF;
+            color: #ffffff;
+            transform: translateX(5px);
+        }
+        
+        .input-field {
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid rgba(162,68,255,0.3);
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #A244FF;
+            box-shadow: 0 0 0 3px rgba(162, 68, 255, 0.1);
+        }
+        
+        .form-section {
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid rgba(162,68,255,0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #d1d5db;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Theme Toggle Switch Styles */
+        .theme-toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+
+        .theme-label {
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .light-theme .theme-label {
+            color: #1f2937;
+        }
+
+        .theme-toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        .toggle-track {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 15px;
+            border: 2px solid #A244FF;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .light-theme .toggle-track {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-color: #A244FF;
+        }
+
+        .light-theme .sidebar {
+            background: #dee2e6 !important;
+            border-right: 1px solid #dee2e6 !important;
+        }
+
+        .toggle-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            transform: translateX(0);
+        }
+
+        .light-theme .toggle-thumb {
+            transform: translateX(28px);
+        }
+
+        .sun-icon, .moon-icon {
+            font-size: 10px;
+            color: white;
+            position: absolute;
+            transition: opacity 0.3s ease;
+        }
+
+        .sun-icon {
+            opacity: 0;
+        }
+
+        .moon-icon {
+            opacity: 1;
+        }
+
+        .light-theme .sun-icon {
+            opacity: 1;
+        }
+
+        .light-theme .moon-icon {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-black text-white light-theme">
+    <!-- Sidebar -->
+    <div class="fixed inset-y-0 left-0 w-64 sidebar">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="flex text-2xl items-center justify-center space-x-2 p-7">
+                <a href="{{ url_for('index') }}" class="text-3xl font-bold" style="text-decoration: none;">
+                    Unbound<span class="brand-3d">3D</span>
+                </a>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex-1 p-8">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="{{ client_dashboard_url() }}" class="nav-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/projects" class="nav-item">
+                            <i class="fas fa-folder"></i>
+                            <span>My Projects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/upload" class="nav-item">
+                            <i class="fas fa-upload"></i>
+                            <span>Upload Files</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/orders" class="nav-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/profile" class="nav-item active">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/community" class="nav-item">
+                            <i class="fas fa-users"></i>
+                            <span>Community</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Theme Toggle Button -->
+                <div class="mt-6">
+                    <div class="theme-toggle-container">
+                        <span class="theme-label">Theme</span>
+                        <div class="theme-toggle-switch" onclick="toggleTheme()">
+                            <div class="toggle-track">
+                                <div class="toggle-thumb">
+                                    <i class="fas fa-sun sun-icon"></i>
+                                    <i class="fas fa-moon moon-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <!-- User Profile -->
+            <div class="p-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user" style="color: #ffffff;"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium" id="userName">{{ user_name }}</p>
+                        <p class="text-sm text-gray-400">Client</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="mt-4 w-full bg-red-600 hover:bg-red-700 py-2 px-4 rounded-lg text-sm font-medium transition-colors">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="ml-64 profile-main-content">
+        <div class="profile-container p-8 bg-gray-900">
+            <div class="max-w-6xl">
+                <!-- Profile Header Section -->
+                <div class="bg-gray-800 rounded-2xl p-8 mb-6 shadow-sm">
+                    <div class="flex items-center gap-8">
+                        <!-- Profile Photo -->
+                        <div class="relative">
+                            <div class="w-24 h-24 rounded-full overflow-hidden bg-gray-700 flex items-center justify-center">
+                                <img id="profileImage" src="{{ user_data.profile_photo if user_data and user_data.profile_photo else '' }}" 
+                                     alt="Profile Photo" class="w-full h-full object-cover {{ 'hidden' if not (user_data and user_data.profile_photo) else '' }}">
+                                <i id="defaultIcon" class="fas fa-user text-3xl text-gray-400 {{ 'hidden' if user_data and user_data.profile_photo else '' }}"></i>
+                            </div>
+                            <!-- Orange Edit Icon -->
+                            <button type="button" onclick="document.getElementById('profilePhotoInput').click()" 
+                                    class="absolute -bottom-1 -right-1 w-7 h-7 bg-orange-500 rounded-full flex items-center justify-center text-white hover:bg-orange-600 transition-colors shadow-lg">
+                                <i class="fas fa-edit text-xs"></i>
+                            </button>
+                            <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" onchange="previewProfilePhoto(event)">
+                        </div>
+                        
+                        <!-- Name and Title -->
+                        <div>
+                            <h1 class="text-2xl font-bold text-white mb-1" id="displayName">
+                                {{ user_data.first_name if user_data and user_data.first_name else 'Roland' }}
+                                {{ user_data.last_name if user_data and user_data.last_name else 'Donald' }}
+                            </h1>
+                            <p class="text-gray-400" id="displayDesignation">
+                                {{ user_data.job_title if user_data and user_data.job_title else 'Client' }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Personal Information Card -->
+                <div class="bg-gray-800 rounded-2xl p-8 shadow-sm">
+                    <h2 class="text-xl font-semibold text-white mb-6">Personal Information</h2>
+                    
+                    <form id="profileForm" enctype="multipart/form-data">
+                        <!-- Gender Selection with Icons -->
+                        <div class="mb-6">
+                            <div class="flex gap-6">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="gender" value="male" class="w-4 h-4 text-orange-500 border-gray-300 focus:ring-orange-500" {{ 'checked' if user_data and user_data.gender == 'male' else '' }}>
+                                    <span class="text-sm font-medium text-gray-300">Male</span>
+                                    <i class="fas fa-mars text-blue-500 text-sm"></i>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="gender" value="female" class="w-4 h-4 text-orange-500 border-gray-300 focus:ring-orange-500" {{ 'checked' if user_data and user_data.gender == 'female' else '' }}>
+                                    <span class="text-sm font-medium text-gray-300">Female</span>
+                                    <i class="fas fa-venus text-pink-500 text-sm"></i>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- First and Last Name Row -->
+                        <div class="grid grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="firstName" class="block text-sm font-medium text-gray-300 mb-2">First Name</label>
+                                <input type="text" id="firstName" name="firstName" 
+                                       class="w-full px-4 py-3 rounded-lg bg-gray-700 border-0 text-white placeholder-gray-500 focus:ring-2 focus:ring-orange-500 transition-all" 
+                                       value="{{ user_data.first_name if user_data else 'Roland' }}" 
+                                       onchange="updateDisplayName()" placeholder="Roland">
+                            </div>
+                            <div>
+                                <label for="lastName" class="block text-sm font-medium text-gray-300 mb-2">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" 
+                                       class="w-full px-4 py-3 rounded-lg bg-gray-700 border-0 text-white placeholder-gray-500 focus:ring-2 focus:ring-orange-500 transition-all" 
+                                       value="{{ user_data.last_name if user_data else 'Donald' }}"
+                                       onchange="updateDisplayName()" placeholder="Donald">
+                            </div>
+                        </div>
+                        
+                        <!-- Email with Verified Badge -->
+                        <div class="mb-6">
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                            <div class="relative">
+                                <input type="email" id="email" name="email" 
+                                       class="w-full px-4 py-3 rounded-lg bg-gray-700 border-0 text-white placeholder-gray-500 focus:ring-2 focus:ring-orange-500 transition-all pr-20" 
+                                       value="{{ user_data.email if user_data else 'rolandDonald@gmail.com' }}" placeholder="rolandDonald@gmail.com">
+                                <div class="absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center gap-1">
+                                    <i class="fas fa-check-circle text-green-500 text-sm"></i>
+                                    <span class="text-xs font-medium text-green-400">Verified</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Address -->
+                        <div class="mb-6">
+                            <label for="address" class="block text-sm font-medium text-gray-300 mb-2">Address</label>
+                            <input type="text" id="address" name="address" 
+                                   class="w-full px-4 py-3 rounded-lg bg-gray-700 border-0 text-white placeholder-gray-500 focus:ring-2 focus:ring-orange-500 transition-all" 
+                                   value="{{ user_data.address if user_data else '3605 Parker Rd.' }}" placeholder="3605 Parker Rd.">
+                        </div>
+                        
+                        <!-- Phone and Date of Birth Row -->
+                        <div class="grid grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-300 mb-2">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" 
+                                       class="w-full px-4 py-3 rounded-lg bg-gray-700 border-0 text-white placeholder-gray-500 focus:ring-2 focus:ring-orange-500 transition-all" 
+                                       value="{{ user_data.phone if user_data else '(405) 555-0128' }}" placeholder="(405) 555-0128">
+                            </div>
+                            <div>
+                                <label for="dateOfBirth" class="block text-sm font-medium text-gray-300 mb-2">Date of Birth</label>
+                                <div class="relative">
+                                    <input type="text" id="dateOfBirth" name="dateOfBirth" 
+                                           class="w-full px-4 py-3 rounded-lg bg-gray-700 border-0 text-white placeholder-gray-500 focus:ring-2 focus:ring-orange-500 transition-all pr-10" 
+                                           value="{{ user_data.date_of_birth if user_data else '1 Feb, 1995' }}" placeholder="1 Feb, 1995">
+                                    <i class="fas fa-calendar-alt absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Location and Postal Code Row -->
+                        <div class="grid grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <label for="location" class="block text-sm font-medium text-gray-300 mb-2">Location</label>
+                                <div class="relative">
+                                    <select id="location" name="location" 
+                                            class="w-full px-4 py-3 rounded-lg bg-gray-700 border-0 text-white focus:ring-2 focus:ring-orange-500 transition-all appearance-none pr-10">
+                                        <option value="atlanta-usa" {{ 'selected' if user_data and user_data.city == 'Atlanta' else 'selected' }}>Atlanta, USA</option>
+                                        <option value="new-york-usa">New York, USA</option>
+                                        <option value="los-angeles-usa">Los Angeles, USA</option>
+                                        <option value="chicago-usa">Chicago, USA</option>
+                                        <option value="houston-usa">Houston, USA</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="postalCode" class="block text-sm font-medium text-gray-300 mb-2">Postal Code</label>
+                                <input type="text" id="postalCode" name="postalCode" 
+                                       class="w-full px-4 py-3 rounded-lg bg-gray-700 border-0 text-white placeholder-gray-500 focus:ring-2 focus:ring-orange-500 transition-all" 
+                                       value="{{ user_data.zip_code if user_data else '30301' }}" placeholder="30301">
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="flex gap-4 justify-end pt-4">
+                            <button type="button" onclick="resetForm()" 
+                                    class="px-6 py-3 rounded-lg border border-gray-600 text-gray-300 hover:bg-gray-700 transition-colors font-medium">
+                                Discard Changes
+                            </button>
+                            <button type="submit" 
+                                    class="px-6 py-3 rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-medium transition-colors shadow-sm">
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Profile photo preview functionality
+        function previewProfilePhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file type
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Please select a valid image file (JPG, PNG, GIF, WEBP)');
+                return;
+            }
+
+            // Validate file size (5MB max)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Please select an image smaller than 5MB');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const profileImage = document.getElementById('profileImage');
+                const defaultIcon = document.getElementById('defaultIcon');
+                
+                profileImage.src = e.target.result;
+                profileImage.classList.remove('hidden');
+                defaultIcon.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Update display name in real-time
+        function updateDisplayName() {
+            const firstName = document.getElementById('firstName').value || 'Your';
+            const lastName = document.getElementById('lastName').value || 'Name';
+            document.getElementById('displayName').textContent = `${firstName} ${lastName}`;
+        }
+
+        // Reset form function
+        function resetForm() {
+            document.getElementById('profileForm').reset();
+            // Reset display values
+            updateDisplayName();
+            // Reset profile photo
+            const profileImage = document.getElementById('profileImage');
+            const defaultIcon = document.getElementById('defaultIcon');
+            profileImage.classList.add('hidden');
+            defaultIcon.classList.remove('hidden');
+        }
+
+        // Form submission handler
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Saving...';
+            submitBtn.disabled = true;
+
+            // Create FormData object to handle file upload
+            const formData = new FormData();
+            
+            // Add form fields
+            formData.append('firstName', document.getElementById('firstName').value);
+            formData.append('lastName', document.getElementById('lastName').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('phone', document.getElementById('phone').value);
+            formData.append('address', document.getElementById('address').value);
+            formData.append('dateOfBirth', document.getElementById('dateOfBirth').value);
+            formData.append('location', document.getElementById('location').value);
+            formData.append('postalCode', document.getElementById('postalCode').value);
+            formData.append('gender', document.querySelector('input[name="gender"]:checked')?.value || '');
+            
+            // Add profile photo if selected
+            const profilePhotoInput = document.getElementById('profilePhotoInput');
+            if (profilePhotoInput.files[0]) {
+                formData.append('profilePhoto', profilePhotoInput.files[0]);
+            }
+            
+            // Send data to server
+            fetch('/api/update-profile', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification('Profile updated successfully!', 'success');
+                    // Update user name in sidebar if changed
+                    if (data.user_name) {
+                        document.getElementById('userName').textContent = data.user_name;
+                    }
+                } else {
+                    showNotification('Error updating profile: ' + (data.message || 'Unknown error'), 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('Error updating profile. Please try again.', 'error');
+            })
+            .finally(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        });
+
+        // Show notification function
+        function showNotification(message, type = 'success') {
+            // Create notification element if it doesn't exist
+            let notification = document.getElementById('notification');
+            if (!notification) {
+                notification = document.createElement('div');
+                notification.id = 'notification';
+                notification.className = 'fixed top-4 right-4 z-50 px-6 py-3 rounded-lg font-medium transition-all duration-300 transform translate-x-full';
+                document.body.appendChild(notification);
+            }
+
+            // Set notification content and style
+            notification.textContent = message;
+            notification.className = `fixed top-4 right-4 z-50 px-6 py-3 rounded-lg font-medium transition-all duration-300 ${
+                type === 'success' 
+                ? 'bg-green-600 text-white' 
+                : 'bg-red-600 text-white'
+            }`;
+
+            // Show notification
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+            }, 3000);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to sign out?')) {
+                fetch('/api/logout', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    // Clear remember me data if logout response indicates to do so
+                    if (data.clear_remember) {
+                        localStorage.removeItem('rememberedEmail');
+                        localStorage.removeItem('rememberMe');
+                    }
+                    if (data.message) {
+                        window.location.href = '/';
+                    }
+                })
+                .catch(error => {
+                    console.error('Logout error:', error);
+                    // Still redirect to home page even if logout API fails
+                    window.location.href = '/';
+                });
+            }
+        }
+        
+        // Theme toggle functionality
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const isLight = document.body.classList.contains('light-theme');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+        
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+            } else {
+                document.body.classList.remove('light-theme');
+            }
+        }
+        
+        // Initialize theme when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            
+            // Load user profile data
+            loadProfileData();
+        });
+
+        // Load profile data from server
+        function loadProfileData() {
+            fetch('/api/user-profile')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.profile) {
+                    const profile = data.profile;
+                    
+                    // Populate form fields
+                    if (profile.first_name) document.getElementById('firstName').value = profile.first_name;
+                    if (profile.last_name) document.getElementById('lastName').value = profile.last_name;
+                    if (profile.email) document.getElementById('email').value = profile.email;
+                    if (profile.phone) document.getElementById('phone').value = profile.phone;
+                    if (profile.address) document.getElementById('address').value = profile.address;
+                    if (profile.date_of_birth) document.getElementById('dateOfBirth').value = profile.date_of_birth;
+                    if (profile.zip_code) document.getElementById('postalCode').value = profile.zip_code;
+                    
+                    // Set gender selection
+                    if (profile.gender) {
+                        const genderRadio = document.querySelector(`input[name="gender"][value="${profile.gender}"]`);
+                        if (genderRadio) genderRadio.checked = true;
+                    }
+                    
+                    // Set location if available
+                    if (profile.city) {
+                        const locationSelect = document.getElementById('location');
+                        for (let option of locationSelect.options) {
+                            if (option.text.toLowerCase().includes(profile.city.toLowerCase())) {
+                                option.selected = true;
+                                break;
+                            }
+                        }
+                    }
+                    
+                    // Update display elements
+                    updateDisplayName();
+                    
+                    // Load profile photo
+                    if (profile.profile_photo) {
+                        const profileImage = document.getElementById('profileImage');
+                        const defaultIcon = document.getElementById('defaultIcon');
+                        
+                        profileImage.src = profile.profile_photo;
+                        profileImage.classList.remove('hidden');
+                        defaultIcon.classList.add('hidden');
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error loading profile data:', error);
+            });
+        }
+    </script>
+
+    <!-- Mobile sidebar script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let sidebar = document.querySelector('.sidebar');
+            let startX = null;
+            let isOpen = true;
+
+            // Show/hide sidebar for mobile
+            function toggleSidebar(show) {
+                if (show) {
+                    sidebar.style.transform = 'translateX(0)';
+                    isOpen = true;
+                } else {
+                    sidebar.style.transform = 'translateX(-100%)';
+                    isOpen = false;
+                }
+            }
+
+            // Initial state for mobile
+            function checkMobile() {
+                if (window.innerWidth < 900) {
+                    sidebar.style.transition = 'transform 0.3s ease';
+                    toggleSidebar(false);
+                } else {
+                    sidebar.style.transform = 'translateX(0)';
+                }
+            }
+            checkMobile();
+            window.addEventListener('resize', checkMobile);
+
+            // Optional: Add a button to open sidebar on mobile
+            let openBtn = document.createElement('button');
+            openBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            openBtn.style.position = 'fixed';
+            openBtn.style.top = '20px';
+            openBtn.style.left = '20px';
+            openBtn.style.zIndex = '1100';
+            openBtn.style.background = '#A244FF';
+            openBtn.style.color = '#fff';
+            openBtn.style.border = 'none';
+            openBtn.style.borderRadius = '8px';
+            openBtn.style.padding = '10px 14px';
+            openBtn.style.fontSize = '22px';
+            openBtn.style.display = 'none';
+            document.body.appendChild(openBtn);
+
+            function updateBtnVisibility() {
+                openBtn.style.display = (window.innerWidth < 900 && !isOpen) ? 'block' : 'none';
+            }
+            openBtn.addEventListener('click', function () {
+                toggleSidebar(true);
+                updateBtnVisibility();
+            });
+            window.addEventListener('resize', updateBtnVisibility);
+            sidebar.addEventListener('transitionend', updateBtnVisibility);
+            updateBtnVisibility();
+        });
+    </script>
+
+    <!-- Mobile responsive styles -->
+    <style>
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed !important;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                z-index: 1100;
+                width: 80vw !important;
+                max-width: 320px;
+                height: 100vh;
+                box-shadow: 2px 0 16px rgba(0,0,0,0.12);
+                transition: transform 0.3s cubic-bezier(.4,2,.6,1);
+            }
+            .ml-64 {
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+</body>
+</html>

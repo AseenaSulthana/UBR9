@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - Unbound3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        /* ============================= */
+/* LIGHT THEME STYLES - TOP */
+/* ============================= */
+
+.light-theme {
+    background: #f8f9fa !important;
+    color: #1f2937 !important;
+}
+
+.light-theme .animated-bg {
+    background: linear-gradient(-45deg, #ffffff, #f8f9fa, #e9ecef, #dee2e6) !important;
+    background-size: 400% 400%;
+    animation: none !important;
+}
+
+.light-theme .card {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    color: #1f2937 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .sidebar {
+    background: #dee2e6 !important;
+    border-right: 1px solid #dee2e6 !important;
+}
+
+.light-theme .professional-btn {
+    background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+    border: 1px solid #A244FF !important;
+    color: #ffffff !important;
+}
+
+.light-theme .professional-btn:hover {
+    background: linear-gradient(135deg, #7C1FFF 0%, #5B21B6 100%) !important;
+    box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3) !important;
+}
+
+/* ============================= */
+/* DEFAULT / DARK THEME STYLES - BOTTOM */
+/* ============================= */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #000000;
+}
+
+.brand-3d {
+    color: #A244FF;
+}
+
+.card {
+    background: rgba(17, 24, 39, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(162, 68, 255, 0.2);
+}
+
+.professional-btn {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid #A244FF;
+    border-left: 4px solid #A244FF;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.sidebar {
+    background: rgba(17, 24, 39, 0.8);
+    border-right: 1px solid #000000;
+}
+
+.professional-btn:hover {
+    background: linear-gradient(135deg, #A244FF 0%, #1d4ed8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3);
+}
+
+.nav-item {
+    background: transparent;
+    border: 1px solid transparent;
+    border-left: 4px solid transparent;
+    color: #000000;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin: 4px 0;
+}
+
+.nav-item:hover {
+    background: rgba(162, 68, 255, 0.1);
+    border-color: rgba(162, 68, 255, 0.3);
+    border-left-color: #3b82f6;
+    color: white;
+    transform: translateX(5px);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-color: #A244FF;
+    border-left-color: #A244FF;
+    color: white;
+    transform: translateX(5px);
+}
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 16px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.notification.error {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.community-post {
+    transition: transform 0.3s ease;
+}
+
+.community-post:hover {
+    transform: translateY(-2px);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+}
+
+/* Theme Toggle Switch Styles */
+.theme-toggle-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.theme-label {
+    color: white;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.light-theme .theme-label {
+    color: #1f2937;
+}
+
+.theme-toggle-switch {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.toggle-track {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 15px;
+    border: 2px solid #A244FF;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.light-theme .toggle-track {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-color: #A244FF;
+}
+
+.toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    transform: translateX(0);
+}
+
+.light-theme .toggle-thumb {
+    transform: translateX(28px);
+}
+
+.sun-icon, .moon-icon {
+    font-size: 10px;
+    color: white;
+    position: absolute;
+    transition: opacity 0.3s ease;
+}
+
+.moon-icon {
+    opacity: 1;
+}
+
+.sun-icon {
+    opacity: 0;
+}
+
+.light-theme .moon-icon {
+    opacity: 0;
+}
+
+.light-theme .sun-icon {
+    opacity: 1;
+}
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Sidebar -->
+    <div class="fixed inset-y-0 left-0 w-64 sidebar">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="flex text-2xl items-center justify-center space-x-2 p-7">
+                <a href="{{ url_for('index') }}" class="text-3xl font-bold" style="text-decoration: none;">
+                    Unbound<span class="brand-3d">3D</span>
+                </a>
+            </div>
+            <!-- Navigation -->
+            <nav class="flex-1 p-8">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="{{ client_dashboard_url() }}" class="nav-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/projects" class="nav-item">
+                            <i class="fas fa-folder"></i>
+                            <span>My Projects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/upload" class="nav-item">
+                            <i class="fas fa-upload"></i>
+                            <span>Upload Files</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/orders" class="nav-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/profile" class="nav-item">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/community" class="nav-item active">
+                            <i class="fas fa-users"></i>
+                            <span>Community</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Theme Toggle Button -->
+                <div class="mt-6">
+                    <div class="theme-toggle-container">
+                        <span class="theme-label">Theme</span>
+                        <div class="theme-toggle-switch" onclick="toggleTheme()">
+                            <div class="toggle-track">
+                                <div class="toggle-thumb">
+                                    <i class="fas fa-sun sun-icon"></i>
+                                    <i class="fas fa-moon moon-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <div class="p-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium" id="userName">{{ user_name }}</p>
+                        <p class="text-sm text-gray-400">Client</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="mt-4 w-full bg-red-600 hover:bg-red-700 py-2 px-4 rounded-lg text-sm font-medium transition-colors">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="ml-64 p-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold mb-2">Community</h1>
+            <p class="text-gray-400">Connect with other 3D printing enthusiasts and share your projects</p>
+        </div>
+        
+        <!-- Community Features -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Share Project -->
+            <div class="card p-6 rounded-lg">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-share-alt text-2xl text-blue-400 mr-3"></i>
+                    <h3 class="text-xl font-bold">Share Projects</h3>
+                </div>
+                <p class="text-gray-400 mb-4">Share your completed 3D printing projects with the community and get feedback.</p>
+                <button class="professional-btn w-full">
+                    <i class="fas fa-plus"></i>
+                    Share Project
+                </button>
+            </div>
+            
+            <!-- Browse Gallery -->
+            <div class="card p-6 rounded-lg">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-images text-2xl text-green-400 mr-3"></i>
+                    <h3 class="text-xl font-bold">Browse Gallery</h3>
+                </div>
+                <p class="text-gray-400 mb-4">Explore amazing 3D printed projects from our community members.</p>
+                <button class="professional-btn w-full">
+                    <i class="fas fa-eye"></i>
+                    Browse Gallery
+                </button>
+            </div>
+            
+            <!-- Join Discussions -->
+            <div class="card p-6 rounded-lg">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-comments text-2xl text-purple-400 mr-3"></i>
+                    <h3 class="text-xl font-bold">Discussions</h3>
+                </div>
+                <p class="text-gray-400 mb-4">Join discussions about 3D printing techniques, materials, and troubleshooting.</p>
+                <button class="professional-btn w-full">
+                    <i class="fas fa-comment"></i>
+                    Join Discussion
+                </button>
+            </div>
+        </div>
+        
+        <!-- Recent Community Posts -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-6">Recent Community Posts</h2>
+            
+            <!-- Sample Posts -->
+            <div class="space-y-6">
+                <!-- Post 1 -->
+                <div class="card p-6 rounded-lg community-post">
+                    <div class="flex items-start space-x-4">
+                        <div class="avatar">
+                            <span>JD</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <h4 class="font-bold">John Doe</h4>
+                                <span class="text-gray-400 text-sm">2 hours ago</span>
+                            </div>
+                            <h5 class="font-semibold mb-2">Amazing Dragon Miniature Print!</h5>
+                            <p class="text-gray-300 mb-4">Just finished printing this incredible dragon miniature. The details came out perfectly with 0.1mm layer height. Used Elegoo ABS+ filament.</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-400">
+                                <button class="hover:text-blue-400 transition-colors">
+                                    <i class="fas fa-heart mr-1"></i> 24 likes
+                                </button>
+                                <button class="hover:text-blue-400 transition-colors">
+                                    <i class="fas fa-comment mr-1"></i> 8 comments
+                                </button>
+                                <button class="hover:text-blue-400 transition-colors">
+                                    <i class="fas fa-share mr-1"></i> Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Post 2 -->
+                <div class="card p-6 rounded-lg community-post">
+                    <div class="flex items-start space-x-4">
+                        <div class="avatar">
+                            <span>SM</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <h4 class="font-bold">Sarah Miller</h4>
+                                <span class="text-gray-400 text-sm">5 hours ago</span>
+                            </div>
+                            <h5 class="font-semibold mb-2">Need Help with Support Structures</h5>
+                            <p class="text-gray-300 mb-4">I'm having trouble with support removal on complex geometries. Any tips for better support settings in Cura?</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-400">
+                                <button class="hover:text-blue-400 transition-colors">
+                                    <i class="fas fa-heart mr-1"></i> 12 likes
+                                </button>
+                                <button class="hover:text-blue-400 transition-colors">
+                                    <i class="fas fa-comment mr-1"></i> 15 comments
+                                </button>
+                                <button class="hover:text-blue-400 transition-colors">
+                                    <i class="fas fa-share mr-1"></i> Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Post 3 -->
+                <div class="card p-6 rounded-lg community-post">
+                    <div class="flex items-start space-x-4">
+                        <div class="avatar">
+                            <span>RJ</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <h4 class="font-bold">Robert Johnson</h4>
+                                <span class="text-gray-400 text-sm">1 day ago</span>
+                            </div>
+                            <h5 class="font-semibold mb-2">Custom Phone Case Design Contest</h5>
+                            <p class="text-gray-300 mb-4">Announcing our monthly design contest! This month's theme: Custom Phone Cases. Submit your most creative designs and win amazing prizes!</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-400">
+                                <button class="hover:text-blue-400 transition-colors">
+                                    <i class="fas fa-heart mr-1"></i> 45 likes
+                                </button>
+                                <button class="hover:text-blue-400 transition-colors">
+                                    <i class="fas fa-comment mr-1"></i> 23 comments
+                                </button>
+                                <button class="hover:text-blue-400 transition-colors">
+                                    <i class="fas fa-share mr-1"></i> Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Community Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="card p-4 rounded-lg text-center">
+                <div class="text-2xl font-bold text-blue-400">1,247</div>
+                <div class="text-gray-400 text-sm">Community Members</div>
+            </div>
+            <div class="card p-4 rounded-lg text-center">
+                <div class="text-2xl font-bold text-green-400">3,891</div>
+                <div class="text-gray-400 text-sm">Projects Shared</div>
+            </div>
+            <div class="card p-4 rounded-lg text-center">
+                <div class="text-2xl font-bold text-purple-400">12,456</div>
+                <div class="text-gray-400 text-sm">Comments Posted</div>
+            </div>
+            <div class="card p-4 rounded-lg text-center">
+                <div class="text-2xl font-bold text-yellow-400">567</div>
+                <div class="text-gray-400 text-sm">Active Discussions</div>
+            </div>
+        </div>
+        
+        <!-- Coming Soon Message -->
+        <div class="card p-8 rounded-lg text-center">
+            <i class="fas fa-hammer text-4xl text-gray-400 mb-4"></i>
+            <h3 class="text-2xl font-bold mb-2">More Features Coming Soon!</h3>
+            <p class="text-gray-400 mb-4">We're working hard to bring you more community features including project sharing, design contests, and expert Q&A sessions.</p>
+            <p class="text-sm text-gray-500">Stay tuned for updates!</p>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            setTimeout(() => {
+                notification.className = 'notification';
+            }, 3000);
+        }
+
+        function logout() {
+            fetch('/api/logout', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    // Clear remember me data if logout response indicates to do so
+                    if (data.clear_remember) {
+                        localStorage.removeItem('rememberedEmail');
+                        localStorage.removeItem('rememberMe');
+                    }
+                    showNotification('Logging out...', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1000);
+                })
+                .catch(error => {
+                    showNotification('Logout failed: ' + error.message, 'error');
+                    // Still redirect to home page even if logout API fails
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1000);
+                });
+        }
+
+        // Theme toggle functionality
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const isLight = document.body.classList.contains('light-theme');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+        
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+            } else {
+                document.body.classList.remove('light-theme');
+            }
+        }
+
+        // Add click handlers for community features (placeholder functionality)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved theme
+            loadTheme();
+            
+            const buttons = document.querySelectorAll('.professional-btn');
+            buttons.forEach(button => {
+                if (!button.onclick) {
+                    button.addEventListener('click', function() {
+                        showNotification('This feature is coming soon!', 'info');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

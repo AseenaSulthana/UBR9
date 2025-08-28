@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Files - Unbound3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="styleshe                        </a>
+                    </li>
+                </ul>
+            </nav><script src="https://cdnjs.cloudflare.com/ajax/libs/babylonjs/5.0.0/babylon.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babylonjs/5.0.0/loaders/babylonjs.loaders.min.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+        }
+        
+        .brand-3d {
+            color: #A244FF;
+        }
+        
+        .card {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(162,68,255,0.2);
+        }
+        
+        .professional-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #A244FF;
+            border-left: 4px solid #A244FF;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .professional-btn:hover {
+            background: linear-gradient(135deg, #A244FF 0%, #1d4ed8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(162,68,255,0.3);
+        }
+        
+        .professional-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .accept-quote-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: 1px solid #10b981;
+            border-left: 4px solid #10b981;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .accept-quote-btn:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .paid-btn {
+            background: linear-gradient(135deg, #A244FF 0%, #1d4ed8 100%);
+            border: 1px solid #A244FF;
+            border-left: 4px solid #A244FF;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .nav-item {
+            background: transparent;
+            border: 1px solid transparent;
+            border-left: 4px solid transparent;
+            color: #9ca3af;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            margin: 4px 0;
+        }
+        
+        .nav-item:hover {
+            background: rgba(162,68,255,0.1);
+            border-color: rgba(162,68,255,0.3);
+            border-left-color: #3b82f6;
+            color: white;
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-color: #A244FF;
+            border-left-color: #A244FF;
+            color: white;
+        }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-uploaded { background: #fbbf24; color: #000; }
+        .status-quoted { background: #10b981; color: #fff; }
+        .status-paid { background: #3b82f6; color: #fff; }
+        .status-approved { background: #3b82f6; color: #fff; }
+        .status-printing { background: #8b5cf6; color: #fff; }
+        .status-completed { background: #059669; color: #fff; }
+        .status-configured { background: #10b981; color: #fff; }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 16px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .loading-spinner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #3b82f6;
+            font-size: 18px;
+            z-index: 5;
+        }
+
+        .clickable-link {
+            color: #A244FF;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .clickable-link:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+        .table-container {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(162,68,255,0.2);
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(162,68,255,0.2);
+        }
+
+        th {
+            background: rgba(162,68,255,0.1);
+            font-weight: 600;
+            color: #9ca3af;
+        }
+
+        td {
+            color: white;
+        }
+        
+        /* Theme Toggle Button */
+        .theme-toggle-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #A244FF;
+            border-left: 4px solid #A244FF;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            width: 48px;
+            height: 48px;
+        }
+        
+        .theme-toggle-btn:hover {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(162,68,255,0.3);
+        }
+        
+        .light-theme .theme-toggle-btn {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+            border: 1px solid #A244FF !important;
+            color: #ffffff !important;
+        }
+        
+        .light-theme .theme-toggle-btn:hover {
+            background: linear-gradient(135deg, #7C1FFF 0%, #5B21B6 100%) !important;
+            box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3) !important;
+        }
+        
+        /* Light theme styles */
+        .light-theme {
+            background: #f8f9fa !important;
+            color: #1f2937 !important;
+        }
+        
+        .light-theme .card {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            color: #1f2937 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .light-theme .text-gray-300 {
+            color: #374151 !important;
+        }
+        
+        .light-theme .text-gray-400 {
+            color: #6b7280 !important;
+        }
+        
+        .light-theme .text-white {
+            color: #1f2937 !important;
+        }
+        
+        .light-theme .bg-black {
+            background: #ffffff !important;
+        }
+        
+        .light-theme .professional-btn {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+            border: 1px solid #A244FF !important;
+            color: #ffffff !important;
+        }
+        
+        .light-theme .professional-btn:hover {
+            background: linear-gradient(135deg, #7C1FFF 0%, #5B21B6 100%) !important;
+            box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3) !important;
+        }
+        
+        .light-theme .nav-item {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            color: #374151 !important;
+        }
+        
+        .light-theme .nav-item:hover,
+        .light-theme .nav-item.active {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+            border-color: #A244FF !important;
+            color: #ffffff !important;
+        }
+        
+        .light-theme .table-container {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+        }
+        
+        .light-theme td {
+            color: #1f2937 !important;
+        }
+        
+        .light-theme th {
+            color: #374151 !important;
+            background: rgba(162, 68, 255, 0.1) !important;
+        }
+        
+        .light-theme .text-green-400 {
+            color: #16a34a !important;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Sidebar -->
+    <div class="fixed inset-y-0 left-0 w-64 sidebar border-r border-gray-200 dark:border-gray-700">
+        <div class="flex flex-col h-full">
+            <div class="flex items-center space-x-2 p-6 border-b border-gray-700">
+                <a href="{{ url_for('index') }}" class="text-2xl font-bold" style="text-decoration: none;">
+                    Unbound<span class="brand-3d">3D</span>
+                </a>
+            </div>
+            <nav class="flex-1 p-6">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="{{ client_dashboard_url() }}" class="nav-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/projects" class="nav-item active">
+                            <i class="fas fa-folder"></i>
+                            <span>My Projects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/upload" class="nav-item">
+                            <i class="fas fa-upload"></i>
+                            <span>Upload Files</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/coming-soon" class="nav-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/coming-soon" class="nav-item">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/coming-soon" class="nav-item">
+                            <i class="fas fa-gear"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="p-6 border-t border-gray-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium" id="userName">{{ user_name }}</p>
+                        <p class="text-sm text-gray-400">Client</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="mt-4 w-full bg-red-600 hover:bg-red-700 py-2 px-4 rounded-lg text-sm font-medium transition-colors">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="ml-64 p-8">
+        <div class="mb-8 flex justify-between items-center">
+            <div>
+                <h2 class="text-2xl font-bold mb-2">Project Files</h2>
+                <p class="text-gray-400">View and manage files for your project</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="showSection('projects')" class="professional-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Projects
+                </button>
+            </div>
+        </div>
+        
+        <div id="files-loading" class="hidden text-center">
+            <i class="fas fa-spinner fa-spin loading-spinner"></i>
+            <p>Loading files...</p>
+        </div>
+        <div id="files-error" class="hidden text-center text-red-400"></div>
+        <div id="files-table" class="table-container"></div>
+        
+        <!-- Notification -->
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script>
+        // Get project ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectId = urlParams.get('project_id');
+
+        // Fetch files for a project from backend
+        async function fetchFiles(projectId) {
+            const res = await fetch(`/api/project-files?project_id=${encodeURIComponent(projectId)}`);
+            if (!res.ok) throw new Error('Failed to fetch files');
+            const data = await res.json();
+            return data.files || [];
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            setTimeout(() => {
+                notification.className = 'notification';
+            }, 3000);
+        }
+
+        function logout() {
+            showNotification('Logging out...', 'success');
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 1000);
+        }
+
+        async function showFiles() {
+            const filesLoading = document.getElementById('files-loading');
+            const filesError = document.getElementById('files-error');
+            const filesTable = document.getElementById('files-table');
+            
+            if (!projectId) {
+                filesError.classList.remove('hidden');
+                filesError.textContent = 'No project ID provided.';
+                return;
+            }
+            
+            filesLoading.classList.remove('hidden');
+            filesError.classList.add('hidden');
+            filesTable.innerHTML = '';
+            
+            try {
+                const files = await fetchFiles(projectId);
+                filesLoading.classList.add('hidden');
+                
+                if (files.length === 0) {
+                    filesTable.innerHTML = '<p class="text-gray-400">No files found for this project.</p>';
+                    return;
+                }
+                
+                const table = document.createElement('table');
+                table.innerHTML = `
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Technology</th>
+                            <th>Colour</th>
+                            <th>Infill %</th>
+                            <th>Quantity</th>
+                            <th>Quality</th>
+                            <th>File Description</th>
+                            <th>Post Processing</th>
+                            <th>Status</th>
+                            <th>Download</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                `;
+                
+                const tbody = table.querySelector('tbody');
+                files.forEach((file, index) => {
+                    const row = document.createElement('tr');
+                    
+                    // Post Processing display
+                    let postProcessing = '-';
+                    let pp = [];
+                    if (file.painting || (file.post_processing && file.post_processing.painting)) pp.push('Painting');
+                    if (file.electroplating || (file.post_processing && file.post_processing.electroplating)) pp.push('Electroplating');
+                    if (file.post_processing && typeof file.post_processing === 'object') {
+                        for (const [k, v] of Object.entries(file.post_processing)) {
+                            if (v && !['painting', 'electroplating'].includes(k.toLowerCase())) {
+                                pp.push(k.charAt(0).toUpperCase() + k.slice(1));
+                            }
+                        }
+                    }
+                    postProcessing = pp.length ? pp.join(', ') : '-';
+                    
+                    // Dimensions and volume display
+                    let dimensions = '-';
+                    let volume = '-';
+                    if (file.dimensions && typeof file.dimensions === 'object') {
+                        const { x, y, z } = file.dimensions;
+                        if (x && y && z) dimensions = `${x}×${y}×${z}mm`;
+                    }
+                    if (file.volume !== undefined && file.volume !== null && !isNaN(file.volume)) {
+                        volume = `${file.volume} mm³`;
+                    }
+                    
+                    // Status badge
+                    let status = file.status || (file.is_configured ? 'Configured' : 'Uploaded');
+                    let statusClass = 'status-badge ' + (status === 'Completed' ? 'status-completed' : status === 'Printing' ? 'status-printing' : status === 'Configured' ? 'status-configured' : 'status-uploaded');
+                    
+                    row.innerHTML = `
+                        <td>
+                            ${file.filename || file.name}<br>
+                            <span class="text-xs text-gray-400">${dimensions}</span><br>
+                            <span class="text-xs text-gray-400">${volume}</span>
+                        </td>
+                        <td>
+                            ${file.print_type || file.technology || '-'}<br>
+                            <span class="text-xs text-gray-400">${file.material || '-'} </span>
+                        </td>
+                        <td>${file.color || '-'}</td>
+                        <td>${file.infill_percentage !== undefined ? file.infill_percentage : '-'}</td>
+                        <td>${file.scale || file.quantity || 1}</td>
+                        <td>${file.quality || '-'}</td>
+                        <td>${file.file_description || '-'}</td>
+                        <td>${postProcessing}</td>
+                        <td><span class="${statusClass}">${status}</span></td>
+                        <td><a href="${file.file_path || file.path}" target="_blank" class="clickable-link">Download</a></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                
+                filesTable.appendChild(table);
+                
+                // Remove any existing total amount div to prevent duplicates
+                const existingTotalDiv = filesTable.querySelector('.total-amount-div');
+                if (existingTotalDiv) {
+                    existingTotalDiv.remove();
+                }
+                
+                // Calculate total from files if prices are available
+                let calculatedTotal = 0;
+                files.forEach(file => {
+                    if (file.price && !isNaN(file.price)) {
+                        calculatedTotal += parseFloat(file.price);
+                    }
+                });
+                
+                // Fetch and show total amount below the table
+                fetch(`/api/projects`).then(res => res.json()).then(data => {
+                    if (data.projects) {
+                        const project = data.projects.find(p => p.project_id === projectId);
+                        if (project) {
+                            const totalDiv = document.createElement('div');
+                            totalDiv.className = 'mt-4 text-right text-lg font-bold text-green-400 flex items-center justify-end gap-4 total-amount-div';
+                            let payButtonHtml = '';
+                            if (["quoted", "approved", "declined"].includes((project.status || '').toLowerCase())) {
+                                payButtonHtml = `<button onclick="payQuote('${project.project_id}')" class="professional-btn ml-4" id="pay-btn-files-${project.project_id}">
+                                    <i class="fas fa-credit-card"></i> Proceed to Pay
+                                </button>`;
+                            } else if (project.status === 'paid') {
+                                payButtonHtml = `<button class="paid-btn ml-4 bg-blue-600 text-white cursor-default" style="background-color: #2563eb; color: #fff;" disabled>
+                                     Paid
+                                </button>`;
+                            }
+                            
+                            // Use calculated total if available and greater than 0, otherwise use project.amount
+                            const displayTotal = calculatedTotal > 0 ? calculatedTotal : (project.amount !== undefined && project.amount !== null ? project.amount : 0);
+                            totalDiv.innerHTML = `Total Amount: ₹${displayTotal}
+                                ${payButtonHtml}`;
+                            filesTable.appendChild(totalDiv);
+                        }
+                    }
+                }).catch(err => {
+                    console.error('Error fetching project data:', err);
+                });
+                
+            } catch (err) {
+                filesLoading.classList.add('hidden');
+                filesError.classList.remove('hidden');
+                filesError.textContent = 'Failed to load files. Please try again later.';
+                showNotification('Error loading files', 'error');
+            }
+        }
+
+        // Razorpay payment integration
+        async function payQuote(projectId) {
+            try {
+                const res = await fetch('/api/get-quote-amount?project_id=' + projectId);
+                if (!res.ok) {
+                    showNotification('Failed to fetch quote amount from server.', 'error');
+                    return;
+                }
+                const data = await res.json();
+                if (!data.quote_price) {
+                    showNotification('Quote amount not available.', 'error');
+                    return;
+                }
+                
+                const orderRes = await fetch('/api/create-razorpay-order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ project_id: projectId, amount: data.quote_price })
+                });
+                if (!orderRes.ok) {
+                    showNotification('Failed to create Razorpay order.', 'error');
+                    return;
+                }
+                const orderData = await orderRes.json();
+                const options = {
+                    key: orderData.key_id,
+                    amount: orderData.amount * 100,
+                    currency: orderData.currency,
+                    name: 'Unbound3D',
+                    description: '3D Print Project Payment',
+                    order_id: orderData.order_id,
+                    handler: async function (response) {
+                        showNotification('Payment successful! Payment ID: ' + response.razorpay_payment_id, 'success');
+                        try {
+                            const res = await fetch('/api/payment-success', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    project_id: projectId,
+                                    razorpay_payment_id: response.razorpay_payment_id,
+                                    razorpay_order_id: response.razorpay_order_id,
+                                    razorpay_signature: response.razorpay_signature
+                                })
+                            });
+                            const result = await res.json();
+                            if (result.success) {
+                                window.location.href = `/order-success.html?project_id=${encodeURIComponent(projectId)}`;
+                                return;
+                            } else {
+                                showNotification('Backend update failed', 'error');
+                            }
+                        } catch (e) {
+                            showNotification('Failed to update status after payment.', 'error');
+                        }
+                    },
+                    prefill: {},
+                    theme: { color: '#3b82f6' },
+                    modal: {
+                        ondismiss: async function() {
+                            showNotification('Payment cancelled or closed.', 'error');
+                            showFiles();
+                        }
+                    }
+                };
+                
+                if (!window.Razorpay) {
+                    showNotification('Razorpay SDK not loaded.', 'error');
+                    return;
+                }
+                
+                const rzp = new window.Razorpay(options);
+                rzp.open();
+            } catch (error) {
+                showNotification('Failed to initiate payment: ' + error.message, 'error');
+            }
+        }
+
+        // Load saved theme on page load
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (savedTheme === 'light') {
+                body.classList.add('light-theme');
+                if (themeIcon) themeIcon.className = 'fas fa-moon';
+            } else {
+                body.classList.remove('light-theme');
+                if (themeIcon) themeIcon.className = 'fas fa-sun';
+            }
+        }
+        
+        // Toggle theme function
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (body.classList.contains('light-theme')) {
+                body.classList.remove('light-theme');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+                themeIcon.className = 'fas fa-moon';
+            }
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            showFiles();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Unbound3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babylonjs/5.0.0/babylon.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babylonjs/5.0.0/loaders/babylonjs.loaders.min.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        /* ============================= */
+/* LIGHT THEME STYLES - TOP */
+/* ============================= */
+
+.light-theme {
+    background: #f8f9fa !important;
+    color: #1f2937 !important;
+}
+
+.light-theme .animated-bg {
+    background: linear-gradient(-45deg, #ffffff, #f8f9fa, #e9ecef, #dee2e6) !important;
+    background-size: 400% 400%;
+    animation: none !important;
+}
+
+.light-theme .feature-card,
+.light-theme .product-card {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    color: #1f2937 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .feature-card:hover,
+.light-theme .product-card:hover {
+    border-color: #A244FF !important;
+    box-shadow: 0 4px 12px rgba(162, 68, 255, 0.15) !important;
+}
+
+.light-theme .text-gray-300 {
+    color: #374151 !important;
+}
+
+.light-theme .text-gray-400 {
+    color: #6b7280 !important;
+}
+
+.light-theme .text-white {
+    color: #1f2937 !important;
+}
+
+.light-theme .bg-black {
+    background: #ffffff !important;
+}
+
+.light-theme .bg-gray-900 {
+    background: #f3f4f6 !important;
+}
+
+.light-theme .border-gray-800 {
+    border-color: #e5e7eb !important;
+}
+
+.light-theme .professional-btn {
+    background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+    border: 1px solid #A244FF !important;
+    color: #ffffff !important;
+}
+
+.light-theme .professional-btn:hover {
+    background: linear-gradient(135deg, #7C1FFF 0%, #5B21B6 100%) !important;
+    box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3) !important;
+}
+
+.light-theme .section-title,
+.light-theme h1 {
+    color: #1f2937 !important;
+    text-shadow: none !important;
+}
+
+.light-theme .section-subtitle {
+    color: #6b7280 !important;
+}
+
+.light-theme .stats-number,
+.light-theme .brand-3d {
+    color: #A244FF !important;
+    text-shadow: none !important;
+}
+
+.light-theme .nav-link {
+    color: #374151 !important;
+}
+
+.light-theme .nav-link:hover {
+    color: #A244FF !important;
+}
+
+.light-theme .text-green-400 {
+    color: #16a34a !important;
+}
+
+.light-theme .table-container {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(162, 68, 255, 0.2) !important;
+}
+
+.light-theme table th {
+    background: rgba(162, 68, 255, 0.1) !important;
+    color: #374151 !important;
+}
+
+.light-theme table td {
+    color: #1f2937 !important;
+}
+
+.light-theme table th,
+.light-theme table td {
+    border-bottom: 1px solid rgba(162, 68, 255, 0.2) !important;
+}
+
+.light-theme .particle {
+    background: #A244FF !important;
+}
+
+.light-theme * {
+    text-shadow: none !important;
+}
+
+.light-theme .input-field,
+.light-theme .select-field {
+    background: #dee2e6;
+    border: 1px solid rgba(184, 164, 202, 0.5);
+    transition: all 0.3s ease;
+}
+
+.light-theme .input-field:focus,
+.light-theme .select-field:focus {
+    border-color: #A244FF;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.light-theme .sidebar {
+    background: #dee2e6 !important;
+    border-right: 1px solid #dee2e6 !important;
+}
+
+.light-theme .card {
+    background: #dee2e6 !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid #dee2e6;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .nav-item {
+    background: transparent !important;
+    border: none !important;
+    color: inherit !important;
+}
+
+.light-theme .nav-item:hover,
+.light-theme .nav-item.active {
+    background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+    border-color: #A244FF !important;
+    color: #ffffff !important;
+}
+
+.light-theme #statusFilter {
+    background: #dee2e6 !important;
+    color: #1f2937 !important;
+    border: 1px solid #d1d5db !important;
+}
+
+.light-theme #statusFilter:focus {
+    border-color: #A244FF !important;
+    box-shadow: 0 0 0 3px rgba(162, 68, 255, 0.1) !important;
+}
+
+.light-theme label[for="statusFilter"] {
+    color: #374151 !important;
+}
+
+.light-theme .table-container {
+    background: #dee2e6 !important;
+    border: 1px solid #e5e7eb !important;
+}
+
+.light-theme td {
+    color: #000000 !important;
+}
+
+.light-theme th {
+    color: #000000 !important;
+    background: rgba(162, 68, 255, 0.1) !important;
+}
+
+
+/* ============================= */
+/* DEFAULT / DARK THEME STYLES - BOTTOM */
+/* ============================= */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #000000;
+}
+
+.brand-3d {
+    color: #A244FF;
+}
+
+.card {
+    background: rgba(17, 24, 39, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(162, 68, 255, 0.2);
+}
+
+.professional-btn {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid #A244FF;
+    border-left: 4px solid #A244FF;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.sidebar {
+    background: rgba(17, 24, 39, 0.8);
+    border-right: 1px solid #000000;
+}
+
+.professional-btn:hover {
+    background: linear-gradient(135deg, #A244FF 0%, #1d4ed8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3);
+}
+
+.professional-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.nav-item {
+    background: transparent;
+    border: 1px solid transparent;
+    border-left: 4px solid transparent;
+    color: #9ca3af;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin: 4px 0;
+}
+
+.nav-item:hover {
+    background: rgba(162, 68, 255, 0.1);
+    border-color: rgba(162, 68, 255, 0.3);
+    border-left-color: #3b82f6;
+    color: white;
+    transform: translateX(5px);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-color: #A244FF;
+    border-left-color: #A244FF;
+    color: white;
+    transform: translateX(5px);
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-uploaded { background: #fbbf24; color: #000; }
+.status-quoted { background: #10b981; color: #fff; }
+.status-approved { background: #A244FF; color: #fff; }
+.status-printing { background: #8b5cf6; color: #fff; }
+.status-completed { background: #059669; color: #fff; }
+.status-configured { background: #10b981; color: #fff; }
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 16px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.notification.error {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.order-history-table th,
+.order-history-table td {
+    padding: 16px 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.order-history-table th {
+    background: rgba(162, 68, 255, 0.12);
+    font-weight: 700;
+    color: #a5b4fc;
+    border-bottom: 2px solid #A244FF;
+}
+
+.order-history-table td {
+    color: #fff;
+    border-bottom: 1px solid rgba(162, 68, 255, 0.12);
+}
+
+.order-history-table tr:last-child td {
+    border-bottom: none;
+}
+
+@media (max-width: 900px) {
+    .order-history-table th,
+    .order-history-table td {
+        padding: 10px 6px;
+        font-size: 14px;
+    }
+}
+
+/* Theme Toggle Switch Styles */
+.theme-toggle-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.theme-label {
+    color: white;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.light-theme .theme-label {
+    color: #1f2937;
+}
+
+.theme-toggle-switch {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.toggle-track {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 15px;
+    border: 2px solid #A244FF;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.light-theme .toggle-track {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-color: #A244FF;
+}
+
+.toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    transform: translateX(0);
+}
+
+.light-theme .toggle-thumb {
+    transform: translateX(28px);
+}
+
+.sun-icon, .moon-icon {
+    font-size: 10px;
+    color: white;
+    position: absolute;
+    transition: opacity 0.3s ease;
+}
+
+.sun-icon {
+    opacity: 0;
+}
+
+.moon-icon {
+    opacity: 1;
+}
+
+.light-theme .sun-icon {
+    opacity: 1;
+}
+
+.light-theme .moon-icon {
+    opacity: 0;
+}
+
+        .tab-btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            background: rgba(17, 24, 39, 0.8);
+            color: #9ca3af;
+            font-weight: 600;
+            border: 1px solid rgba(162, 68, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .tab-btn.active, 
+        .tab-btn:hover {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+            color: #ffffff;
+            border-color: #A244FF;
+        }
+        
+        .light-theme .tab-btn {
+            background: #dee2e6 !important;
+            border: 1px solid #e5e7eb !important;
+            color: #374151 !important;
+        }
+        
+        .light-theme .tab-btn.active,
+        .light-theme .tab-btn:hover {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+            color: #ffffff !important;
+            border-color: #A244FF !important;
+        }
+
+        .light-theme .new-project-btn {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+            border: 1px solid #A244FF;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .light-theme.new-project-btn:hover {
+            background: linear-gradient(135deg, #7C1FFF 0%, #5B21B6 100%) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(162,68,255,0.3);
+        }
+        .new-project-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #A244FF;
+            border-left: 4px solid #A244FF;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .new-project-btn:hover {
+           background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+           transform: translateY(-2px);
+           box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3);
+        }
+ 
+        .accept-quote-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: 1px solid #10b981;
+            border-left: 4px solid #10b981;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .accept-quote-btn:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .paid-btn {
+            background: linear-gradient(135deg, #A244FF 0%, #1d4ed8 100%);
+            border: 1px solid #A244FF;
+            border-left: 4px solid #A244FF;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+            border: 1px solid #ef4444 !important;
+            border-left: 4px solid #ef4444 !important;
+            color: #ffffff !important;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3) !important;
+        }
+
+        .delete-btn-disabled {
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%) !important;
+            border: 1px solid #6b7280 !important;
+            border-left: 4px solid #6b7280 !important;
+            color: #9ca3af !important;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .light-theme .delete-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+            border: 1px solid #ef4444 !important;
+            border-left: 4px solid #ef4444 !important;
+            color: #ffffff !important;
+        }
+
+        .light-theme .delete-btn:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3) !important;
+        }
+
+        .clickable-link {
+            color: #A244FF;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .clickable-link:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+        .table-container {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(162,68,255,0.2);
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(162,68,255,0.2);
+        }
+
+        th {
+            background: rgba(162,68,255,0.1);
+            font-weight: 600;
+            color: #9ca3af;
+        }
+
+        td {
+            color: white;
+        }
+
+        /* Disable table row transitions and interactions */
+        tbody tr {
+            transition: none !important;
+            cursor: default !important;
+        }
+
+        tbody tr:hover {
+            background-color: transparent !important;
+            transform: none !important;
+        }
+
+        tbody tr:active {
+            background-color: transparent !important;
+            transform: none !important;
+        }
+
+        .loading-spinner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #3b82f6;
+            font-size: 18px;
+            z-index: 5;
+        }
+
+        @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+    </style>
+</head>
+<body class="bg-black text-white light-theme">
+    <!-- Sidebar -->
+    <div class="fixed inset-y-0 left-0 w-64 sidebar">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="flex text-2xl  items-center justify-center space-x-2 p-7">
+                <a href="{{ url_for('index') }}" class="text-3xl font-bold" style="text-decoration: none;">
+                    Unbound<span class="brand-3d">3D</span>
+                </a>
+            </div>
+            <!-- Navigation -->
+            <nav class="flex-1 p-8">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="{{ client_dashboard_url() }}" class="nav-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/projects" class="nav-item active" onclick="showSection('projects')">
+                            <i class="fas fa-folder"></i>
+                            <span>My Projects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/upload" class="nav-item" onclick="showSection('upload')">
+                            <i class="fas fa-upload"></i>
+                            <span>Upload Files</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/orders" class="nav-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/profile" class="nav-item">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/community" class="nav-item">
+                            <i class="fas fa-users"></i>
+                            <span>Community</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Theme Toggle Button -->
+                <div class="mt-6">
+                    <div class="theme-toggle-container">
+                        <span class="theme-label">Theme</span>
+                        <div class="theme-toggle-switch" onclick="toggleTheme()">
+                            <div class="toggle-track">
+                                <div class="toggle-thumb">
+                                    <i class="fas fa-sun sun-icon"></i>
+                                    <i class="fas fa-moon moon-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <div class="p-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium" id="userName">{{ user_name }}</p>
+                        <p class="text-sm text-gray-400">Client</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="mt-4 w-full bg-red-600 hover:bg-red-700 py-2 px-4 rounded-lg text-sm font-medium transition-colors">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="ml-64 p-8">
+        <div class="mb-8 flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold mb-1">Welcome to Unbound3D</h1>
+                <p class="text-gray-400">Manage your 3D printing projects and track orders</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="/upload" class="new-project-btn">
+                    <i class="fas fa-plus"></i>
+                    New Project
+                </a>
+            </div>
+        </div>
+        <div class="py-2">
+            <div id="projects-header">
+                <h1 class="text-2xl font-bold mb-2">My Projects</h1>
+                <p class="text-gray-400 mb-4">Projects with submitted quote requests</p>
+                <div class="mb-6 flex space-x-4">
+                    <button id="tab-active" class="tab-btn active" onclick="showTab('active')">Active Projects</button>
+                    <button id="tab-history" class="tab-btn" onclick="showTab('history')">Project History</button>
+                </div>
+            </div>
+            <div id="active-projects-section">
+                <div class="mb-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <label for="statusFilter" class="text-gray-300 font-medium">Filter by Status:</label>
+                        <select id="statusFilter" class="bg-gray-800 text-white px-3 py-2 rounded border border-gray-700 focus:outline-none">
+                            <option value="">All</option>
+                            <option value="uploaded">Uploaded</option>
+                            <option value="quoted">Quoted</option>
+                            <option value="paid">Paid</option>
+                            <option value="printing">Printing</option>
+                            <option value="completed">Completed</option>
+                            <option value="delivered">Delivered</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="flex items-center gap-2 text-gray-300">
+                            <input type="checkbox" id="selectAllActive" onchange="toggleSelectAllActive()">
+                            Select All
+                        </label>
+                        <button id="deleteSelectedActiveBtn" onclick="deleteSelectedActiveProjects()" 
+                                class="delete-btn text-sm" style="display: none;">
+                            <i class="fas fa-trash"></i>
+                            Delete Selected
+                        </button>
+                    </div>
+                </div>
+                <div id="loading" class="hidden text-center">
+                    <i class="fas fa-spinner fa-spin loading-spinner"></i>
+                    <p>Loading projects...</p>
+                </div>
+                <div id="error" class="hidden text-center text-red-400"></div>
+                <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+            </div>
+            <div id="project-history-section" style="display:none;">
+                <div class="mb-4 flex items-center justify-between">
+                    <h3 class="text-xl font-bold">Deleted Projects</h3>
+                    <div class="flex items-center gap-3">
+                        <label class="flex items-center gap-2 text-gray-300">
+                            <input type="checkbox" id="selectAllHistory" onchange="toggleSelectAllHistory()">
+                            Select All
+                        </label>
+                        <button id="deleteSelectedHistoryBtn" onclick="deleteSelectedHistoryProjects()" 
+                                class="delete-btn text-sm" style="display: none;">
+                            <i class="fas fa-trash"></i>
+                            Permanently Delete Selected
+                        </button>
+                        <button id="restoreSelectedBtn" onclick="restoreSelectedProjects()" 
+                                class="professional-btn text-sm" style="display: none;">
+                            <i class="fas fa-undo"></i>
+                            Restore Selected
+                        </button>
+                    </div>
+                </div>
+                <div id="history-grid" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+            </div>
+        </div>
+        <!-- Files Section -->
+        <div id="files-section" class="section hidden">
+            <div class="mb-4 flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold mb-1">Project Files</h2>
+                    <p class="text-gray-400">View and manage files for your project</p>
+                    <p class="text-sm text-gray-500" id="current-project-info"></p>
+                </div>
+                <button onclick="hideProjectFiles()" class="professional-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Projects
+                </button>
+            </div>
+            <div id="files-loading" class="hidden text-center">
+                <i class="fas fa-spinner fa-spin loading-spinner"></i>
+                <p>Loading files...</p>
+            </div>
+            <div id="files-error" class="hidden text-center text-red-400"></div>
+            <div id="files-table" class="table-container"></div>
+        </div>
+        <!-- Notification -->
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script>
+        // Fetch projects from backend
+        async function fetchProjects() {
+            const res = await fetch('/api/projects');
+            if (!res.ok) throw new Error('Failed to fetch projects');
+            const data = await res.json();
+            return data.projects || [];
+        }
+
+        // Fetch files for a project from backend
+        async function fetchFiles(projectId) {
+            const res = await fetch(`/api/project-files?project_id=${encodeURIComponent(projectId)}`);
+            if (!res.ok) throw new Error('Failed to fetch files');
+            const data = await res.json();
+            return data.files || [];
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.classList.remove('hidden');
+            }
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `/${sectionId}` || item.getAttribute('href').includes(sectionId)) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            setTimeout(() => {
+                notification.className = 'notification';
+            }, 3000);
+        }
+
+        async function acceptQuote(projectId) {
+            try {
+                showNotification('Quote accepted! Redirecting to payment...', 'success');
+                const quoteButton = document.querySelector(`[data-project-id="${projectId}"] .accept-quote-btn`);
+                if (quoteButton) {
+                    quoteButton.disabled = true;
+                    quoteButton.textContent = 'Quote Accepted';
+                    const statusBadge = quoteButton.closest('.card').querySelector('.status-badge');
+                    statusBadge.textContent = 'Approved';
+                    statusBadge.className = 'status-badge status-paid';
+                }
+                // Optionally, update backend status here if needed
+                // Now, trigger payment immediately:
+                payQuote(projectId);
+            } catch (error) {
+                showNotification('Failed to accept quote', 'error');
+            }
+        }
+
+        // Theme toggle functionality
+        function toggleTheme() {
+            const body = document.body;
+            const themeIconLight = document.querySelector('.theme-icon-light');
+            const themeIconDark = document.querySelector('.theme-icon-dark');
+            const themeText = document.querySelector('.theme-text');
+            
+            if (body.classList.contains('light-theme')) {
+                body.classList.remove('light-theme');
+                themeIconLight.classList.remove('hidden');
+                themeIconDark.classList.add('hidden');
+                themeText.textContent = 'Light Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.add('light-theme');
+                themeIconLight.classList.add('hidden');
+                themeIconDark.classList.remove('hidden');
+                themeText.textContent = 'Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIconLight = document.querySelector('.theme-icon-light');
+            const themeIconDark = document.querySelector('.theme-icon-dark');
+            const themeText = document.querySelector('.theme-text');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.remove('light-theme');
+                themeIconLight.classList.remove('hidden');
+                themeIconDark.classList.add('hidden');
+                themeText.textContent = 'Light Mode';
+            } else {
+                document.body.classList.add('light-theme');
+                themeIconLight.classList.add('hidden');
+                themeIconDark.classList.remove('hidden');
+                themeText.textContent = 'Dark Mode';
+            }
+        }
+
+        function logout() {
+            fetch('/api/logout', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    // Clear remember me data if logout response indicates to do so
+                    if (data.clear_remember) {
+                        localStorage.removeItem('rememberedEmail');
+                        localStorage.removeItem('rememberMe');
+                    }
+                    showNotification('Logging out...', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1000);
+                })
+                .catch(error => {
+                    showNotification('Logout failed: ' + error.message, 'error');
+                    // Still redirect to home page even if logout API fails
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1000);
+                });
+        }
+
+        function init3DViewer(canvasId, stlUrl) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const engine = new BABYLON.Engine(canvas, true);
+            const scene = new BABYLON.Scene(engine);
+            scene.clearColor = new BABYLON.Color4(0, 0, 0, 0);
+            const camera = new BABYLON.ArcRotateCamera('camera', Math.PI / 2, Math.PI / 4, 100, BABYLON.Vector3.Zero(), scene);
+            camera.attachControl(canvas, true);
+            const light = new BABYLON.HemisphericLight('light', new BABYLON.Vector3(0, 1, 0), scene);
+            light.intensity = 0.7;
+            BABYLON.SceneLoader.ImportMesh('', '', stlUrl, scene, (meshes) => {
+                if (meshes.length > 0) {
+                    const mesh = meshes[0];
+                    const boundingInfo = mesh.getBoundingInfo();
+                    const size = boundingInfo.boundingBox.extendSize.scale(2);
+                    const maxDim = Math.max(size.x, size.y, size.z);
+                    mesh.scaling = new BABYLON.Vector3(50 / maxDim, 50 / maxDim, 50 / maxDim);
+                    mesh.position = BABYLON.Vector3.Zero();
+                    const material = new BABYLON.StandardMaterial('material', scene);
+                    material.diffuseColor = new BABYLON.Color3(0.5, 0.5, 0.5);
+                    mesh.material = material;
+                }
+            }, null, (scene, message) => {
+                showNotification('Failed to load 3D model', 'error');
+            });
+            engine.runRenderLoop(() => {
+                scene.render();
+            });
+            window.addEventListener('resize', () => {
+                engine.resize();
+            });
+        }
+
+        async function showProjectFiles(projectId) {
+            // Hide the projects header (title and tabs)
+            document.getElementById('projects-header').style.display = 'none';
+            
+            // Show the files section
+            document.getElementById('active-projects-section').style.display = 'none';
+            document.getElementById('project-history-section').style.display = 'none';
+            document.getElementById('files-section').style.display = 'block';
+            
+            // Update project info display
+            const projectInfoElement = document.getElementById('current-project-info');
+            try {
+                const projects = await fetchProjects();
+                const project = projects.find(p => p.project_id === projectId);
+                if (project) {
+                    projectInfoElement.textContent = `Project: ${project.project_name} (ID: ${project.project_id})`;
+                } else {
+                    projectInfoElement.textContent = `Project ID: ${projectId}`;
+                }
+            } catch (err) {
+                projectInfoElement.textContent = `Project ID: ${projectId}`;
+            }
+            
+            // Load the files
+            showFiles(projectId);
+        }
+
+        function hideProjectFiles() {
+            // Show the projects header again
+            document.getElementById('projects-header').style.display = 'block';
+            
+            // Hide files section and show projects
+            document.getElementById('files-section').style.display = 'none';
+            document.getElementById('active-projects-section').style.display = 'block';
+            // Clear the files table
+            document.getElementById('files-table').innerHTML = '';
+        }
+
+        async function showFiles(projectId) {
+            const filesLoading = document.getElementById('files-loading');
+            const filesError = document.getElementById('files-error');
+            const filesTable = document.getElementById('files-table');
+            
+            filesLoading.classList.remove('hidden');
+            filesError.classList.add('hidden');
+            filesTable.innerHTML = '';
+            
+            try {
+                const files = await fetchFiles(projectId);
+                filesLoading.classList.add('hidden');
+                
+                if (files.length === 0) {
+                    filesTable.innerHTML = '<p class="text-gray-400">No files found for this project.</p>';
+                    return;
+                }
+                
+                const table = document.createElement('table');
+                table.innerHTML = `
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Technology</th>
+                            <th>Colour</th>
+                            <th>Infill %</th>
+                            <th>Quantity</th>
+                            <th>Quality</th>
+                            <th>File Description</th>
+                            <th>Post Processing</th>
+                            <th>Status</th>
+                            <th>Download</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                `;
+                
+                const tbody = table.querySelector('tbody');
+                files.forEach((file, index) => {
+                    const row = document.createElement('tr');
+                    
+                    // Post Processing display
+                    let postProcessing = '-';
+                    let pp = [];
+                    // Check both direct columns and post_processing JSON
+                    if (file.painting || (file.post_processing && file.post_processing.painting)) pp.push('Painting');
+                    if (file.electroplating || (file.post_processing && file.post_processing.electroplating)) pp.push('Electroplating');
+                    if (file.post_processing && typeof file.post_processing === 'object') {
+                        for (const [k, v] of Object.entries(file.post_processing)) {
+                            if (v && !['painting', 'electroplating'].includes(k.toLowerCase())) {
+                                pp.push(k.charAt(0).toUpperCase() + k.slice(1));
+                            }
+                        }
+                    }
+                    postProcessing = pp.length ? pp.join(', ') : '-';
+                    
+                    // Dimensions and volume display
+                    let dimensions = '-';
+                    let volume = '-';
+                    if (file.dimensions && typeof file.dimensions === 'object') {
+                        const { x, y, z } = file.dimensions;
+                        if (x && y && z) dimensions = `${x}×${y}×${z}mm`;
+                    }
+                    if (file.volume !== undefined && file.volume !== null && !isNaN(file.volume)) {
+                        volume = `${file.volume} mm³`;
+                    }
+                    
+                    // Status badge
+                    let status = file.status || (file.is_configured ? 'Configured' : 'Uploaded');
+                    let statusClass = 'status-badge ' + (status === 'Completed' ? 'status-completed' : status === 'Printing' ? 'status-printing' : status === 'Configured' ? 'status-configured' : 'status-uploaded');
+                    
+                    // File quote amount display
+                    let fileQuoteHtml = '';
+                    // Always show Total Amount label, either Rs 0 or the actual quoted amount
+                    
+                    
+                    row.innerHTML = `
+                        <td>
+                            ${file.filename || file.name}<br>
+                            <span class="text-xs text-gray-400">${dimensions}</span><br>
+                            <span class="text-xs text-gray-400">${volume}</span>
+                            ${fileQuoteHtml}
+                        </td>
+                        <td>
+                            ${file.print_type || file.technology || '-'}<br>
+                            <span class="text-xs text-gray-400">${file.material || '-'} </span>
+                        </td>
+                        <td>${file.color || '-'}</td>
+                        <td>${file.infill_percentage !== undefined ? file.infill_percentage : '-'}</td>
+                        <td>${file.scale || file.quantity || 1}</td>
+                        <td>${file.quality || '-'}</td>
+                        <td>${file.file_description || '-'}</td>
+                        <td>${postProcessing}</td>
+                        <td><span class="${statusClass}">${status}</span></td>
+                        <td><a href="${file.file_path || file.path}" target="_blank" class="clickable-link">Download</a></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                
+                filesTable.appendChild(table);
+                
+                // Remove any existing total amount div to prevent duplicates
+                const existingTotalDiv = document.querySelector('.total-amount-div');
+                if (existingTotalDiv) {
+                    existingTotalDiv.remove();
+                }
+                
+                // Calculate total from files if prices are available
+                let calculatedTotal = 0;
+                files.forEach(file => {
+                    if (file.price && !isNaN(file.price)) {
+                        calculatedTotal += parseFloat(file.price);
+                    } else if (file.quote_amount && !isNaN(file.quote_amount)) {
+                        calculatedTotal += parseFloat(file.quote_amount);
+                    }
+                });
+                
+                // Fetch and show total amount below the table (but outside the table container)
+                fetch(`/api/projects`).then(res => res.json()).then(data => {
+                    if (data.projects) {
+                        const project = data.projects.find(p => p.project_id === projectId);
+                        if (project) {
+                            const totalDiv = document.createElement('div');
+                            totalDiv.className = 'mt-4 text-right total-amount-div';
+                            let payButtonHtml = '';
+                            let amountDisplay = '';
+                            
+                            // Use calculated total if available and greater than 0, otherwise use project.amount
+                            const displayTotal = calculatedTotal > 0 ? calculatedTotal : (project.amount !== undefined && project.amount !== null ? project.amount : 0);
+                            
+                            if (["quoted", "approved", "declined"].includes((project.status || '').toLowerCase())) {
+                                // For quoted projects, show the total amount above the pay button
+                                amountDisplay = `<div class="text-lg font-bold text-green-400 mb-2">Total Amount: Rs ${displayTotal}</div>`;
+                                payButtonHtml = `<div><button onclick="payQuote('${project.project_id}')" class="professional-btn" id="pay-btn-files-${project.project_id}">
+                                    <i class="fas fa-credit-card"></i> Proceed to Pay
+                                </button></div>`;
+                            } else if (project.status === 'paid') {
+                                amountDisplay = `<div class="text-lg font-bold text-green-400 mb-2">Total Amount: Rs ${displayTotal}</div>`;
+                                payButtonHtml = `<div><button class="paid-btn bg-blue-600 text-white cursor-default" style="background-color: #2563eb; color: #fff;" disabled>
+                                     Paid
+                                </button></div>`;
+                            } else {
+                                // For other statuses, show total amount only
+                                amountDisplay = `<div class="text-lg font-bold text-green-400">Total Amount: Rs ${displayTotal}</div>`;
+                            }
+                            
+                            totalDiv.innerHTML = `${amountDisplay}${payButtonHtml}`;
+                            // Insert after the table container instead of inside it
+                            filesTable.parentNode.insertBefore(totalDiv, filesTable.nextSibling);
+                        }
+                    }
+                }).catch(err => {
+                    console.error('Error fetching project data:', err);
+                });
+                
+            } catch (err) {
+                filesLoading.classList.add('hidden');
+                filesError.classList.remove('hidden');
+                filesError.textContent = 'Failed to load files. Please try again later.';
+                showNotification('Error loading files', 'error');
+            }
+        }
+
+        function getStatusBadge(status) {
+            const statusMap = {
+                uploaded: 'status-uploaded',
+                quoted: 'status-quoted',
+                approved: 'status-approved',
+                printing: 'status-printing',
+                completed: 'status-completed',
+                configured: 'status-configured',
+                paid: 'status-paid' // or define a new class if you want
+            };
+            return `<span class="status-badge ${statusMap[status] || ''}">${status.charAt(0).toUpperCase() + status.slice(1)}</span>`;
+        }
+
+        function getProjectCard(project) {
+            let statusHtml = getStatusBadge(project.status || 'configured');
+            // Map purpose from database value (show only 'functional' or 'ideal' as is)
+            let purposeDisplay = project.purpose === 'functional' ? 'Functional Prototype' : (project.purpose === 'ideal' ? 'Ideal Part' : project.purpose);
+            let detailsHtml = `
+                <p><span class="text-white">Project Name:</span> ${project.project_name}</p>
+                <p><span class="text-white">Project ID:</span> ${project.project_id}</p>
+                <p><span class="text-white">Purpose:</span> ${purposeDisplay}</p>
+                <p><span class="text-white">Number of Files:</span> ${project.file_count}</p>
+                <p><span class="text-white">Consultation:</span> ${project.consultation ? 'Yes' : 'No'}</p>
+                <p><span class="text-white">Description:</span> ${project.description || '-'}</p>
+                <p><span class="text-white">Amount:</span> ₹${project.amount !== undefined && project.amount !== null ? project.amount : 0}</p>
+            `;
+            let buttonsHtml = `
+                <button onclick="showProjectFiles('${project.project_id}')" class="professional-btn flex-1 justify-center text-sm">
+                    <i class="fas fa-eye"></i>
+                    View Details
+                </button>
+            `;
+            
+            // Show submit quote button for configured projects that haven't been submitted
+            if (!project.status || project.status === null || project.status === 'pending') {
+                buttonsHtml += `
+                    <button onclick="submitProjectQuote('${project.project_id}')" class="accept-quote-btn flex-1 justify-center text-sm" id="submit-quote-btn-${project.project_id}">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Quote
+                    </button>
+                `;
+            }
+            // Show pay button for quoted, approved, or declined (not paid)
+            else if (["quoted", "approved", "declined"].includes((project.status || '').toLowerCase())) {
+                buttonsHtml += `
+                    <button onclick="payQuote('${project.project_id}')" class="accept-quote-btn flex-1 justify-center text-sm" id="pay-btn-${project.project_id}">
+                        <i class="fas fa-credit-card"></i>
+                        Pay
+                    </button>
+                `;
+            } else if (project.status === 'paid') {
+                buttonsHtml += `
+                    <button class="paid-btn flex-1 justify-center text-sm text-white cursor-default" disabled>
+                        Paid
+                    </button>
+                `;
+            }
+            
+            // Add Delete button - only show if project is not in production phase
+            // Allow deletion for: uploaded, approved (before payment), completed, shipped, delivered
+            const nonDeletableStatuses = ['paid', 'printing'];
+            const canDelete = !nonDeletableStatuses.includes(project.status);
+            
+            if (canDelete) {
+                buttonsHtml += `
+                    <button onclick="deleteProject('${project.project_id}')" class="delete-btn flex-1 justify-center text-sm">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                `;
+            } else {
+                // Show disabled delete button with tooltip explaining why it's disabled
+                buttonsHtml += `
+                    <button class="delete-btn-disabled flex-1 justify-center text-sm cursor-not-allowed opacity-50" 
+                            disabled 
+                            title="Cannot delete project during production phase (${project.status}). Deletion will be available once completed.">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                `;
+            }
+            return `
+                <div class="card p-3 rounded-lg" style="min-height:unset;" data-project-id="${project.project_id}">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" class="project-checkbox-active" value="${project.project_id}" onchange="updateActiveSelectionButtons()">
+                            <h3 class="text-base font-bold">${project.project_name}</h3>
+                        </div>
+                        ${statusHtml}
+                    </div>
+                    <div class="space-y-1 text-xs text-gray-400 mb-2">
+                        ${detailsHtml}
+                    </div>
+                    <div class="flex space-x-2">
+                        ${buttonsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function renderProjects() {
+            const projectsGrid = document.getElementById('projects-grid');
+            const loading = document.getElementById('loading');
+            const error = document.getElementById('error');
+            loading.classList.remove('hidden');
+            error.classList.add('hidden');
+            projectsGrid.innerHTML = '';
+            try {
+                // Fetch both submitted projects and all projects to find configured ones
+                const [submittedProjects, allProjects] = await Promise.all([
+                    fetchProjects(), // These are projects with submitted quotes
+                    fetch('/api/all-projects').then(res => res.json()).then(data => data.projects || [])
+                ]);
+                loading.classList.add('hidden');
+                
+                // Find configured projects that haven't been submitted yet
+                const configuredButNotSubmitted = allProjects.filter(project => {
+                    // Check if project is not in submitted projects list
+                    const isSubmitted = submittedProjects.some(sp => sp.project_id === project.project_id);
+                    if (isSubmitted) return false;
+                    
+                    // Check if all files are configured
+                    if (project.files && project.files.length > 0) {
+                        return project.files.every(file => file.is_configured === true);
+                    }
+                    return false;
+                });
+                
+                // Combine both lists first
+                let allProjectsToShow = [...submittedProjects, ...configuredButNotSubmitted];
+                
+                // Apply status filter to ALL projects if selected
+                const statusFilter = document.getElementById('statusFilter');
+                if (statusFilter && statusFilter.value) {
+                    allProjectsToShow = allProjectsToShow.filter(p => (p.status || '').toLowerCase() === statusFilter.value);
+                }
+                
+                if (allProjectsToShow.length === 0) {
+                    // Check if user has any projects at all
+                    if (allProjects.length === 0) {
+                        projectsGrid.innerHTML = `
+                            <div class="flex flex-col items-center justify-center min-h-[60vh] py-12">
+                                <h2 class="text-4xl font-extrabold mb-4 text-center">Create Your First Project!</h2>
+                                <p class="text-green-400 mb-4 text-2xl flex items-center gap-2 text-center">We are happy to have you Onboard. <span aria-label='smile' role='img'>😊</span></p>
+                                <p class="text-gray-400 mb-8 text-xl text-center">No projects found. Create a new one!</p>
+                                <a href="/upload" class="new-project-btn text-2xl px-12 py-6 flex items-center gap-4 shadow-lg hover:scale-105 transition-transform">
+                                    <i class="fas fa-plus"></i>
+                                    Create New Project
+                                </a>
+                            </div>
+                        `;
+                    } else {
+                        // User has projects but none are configured and submitted
+                        projectsGrid.innerHTML = `
+                            <div class="flex flex-col items-center justify-center min-h-[60vh] py-12">
+                                <i class="fas fa-cogs text-6xl text-yellow-400 mb-6"></i>
+                                <h2 class="text-3xl font-bold mb-4 text-center">Projects Require Configuration & Quote Submission</h2>
+                                <p class="text-gray-400 mb-6 text-lg text-center">To see projects here, ensure all files are configured and quote requests are submitted.</p>
+                                <div class="text-gray-300 mb-8 text-base text-center space-y-2">
+                                    <p><i class="fas fa-check text-green-400 mr-2"></i>Configure all project files (material, color, etc.)</p>
+                                    <p><i class="fas fa-check text-green-400 mr-2"></i>Submit quote request</p>
+                                </div>
+                                <a href="/upload" class="new-project-btn text-xl px-8 py-4 flex items-center gap-3 shadow-lg hover:scale-105 transition-transform">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Configure & Submit Quote
+                                </a>
+                            </div>
+                        `;
+                    }
+                    return;
+                }
+                
+                allProjectsToShow.forEach(project => {
+                    projectsGrid.innerHTML += getProjectCard(project);
+                });
+            } catch (err) {
+                loading.classList.add('hidden');
+                error.classList.remove('hidden');
+                error.textContent = 'Failed to load projects. Please try again later.';
+                showNotification('Error loading projects', 'error');
+            }
+        }
+
+        // Razorpay payment integration
+        async function payQuote(projectId) {
+            console.log('payQuote called for', projectId);
+            try {
+                // Fetch quote amount and create Razorpay order from backend
+                const res = await fetch('/api/get-quote-amount?project_id=' + projectId);
+                if (!res.ok) {
+                    showNotification('Failed to fetch quote amount from server.', 'error');
+                    return;
+                }
+                const data = await res.json();
+                if (!data.quote_price) {
+                    showNotification('Quote amount not available.', 'error');
+                    return;
+                }
+                // Create Razorpay order
+                const orderRes = await fetch('/api/create-razorpay-order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ project_id: projectId, amount: data.quote_price })
+                });
+                if (!orderRes.ok) {
+                    showNotification('Failed to create Razorpay order.', 'error');
+                    return;
+                }
+                const orderData = await orderRes.json();
+                const options = {
+                    key: orderData.key_id,
+                    amount: orderData.amount * 100,
+                    currency: orderData.currency,
+                    name: 'Unbound3D',
+                    description: '3D Print Project Payment',
+                    order_id: orderData.order_id,
+                    handler: async function (response) {
+                        showNotification('Payment successful! Payment ID: ' + response.razorpay_payment_id, 'success');
+                        try {
+                            const res = await fetch('/api/payment-success', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    project_id: projectId,
+                                    razorpay_payment_id: response.razorpay_payment_id,
+                                    razorpay_order_id: response.razorpay_order_id,
+                                    razorpay_signature: response.razorpay_signature
+                                })
+                            });
+                            const result = await res.json();
+                            if (result.success) {
+                                window.location.href = `/order-success.html?project_id=${encodeURIComponent(projectId)}`;
+                                return;
+                            } else {
+                                showNotification('Backend update failed', 'error');
+                            }
+                        } catch (e) {
+                            console.error('Backend update error:', e);
+                            showNotification('Failed to update status after payment.', 'error');
+                        }
+                    },
+                    prefill: {},
+                    theme: { color: '#3b82f6' },
+                    modal: {
+                        ondismiss: async function() {
+                            try {
+                                await fetch('/api/payment-cancelled', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ project_id: projectId })
+                                });
+                            } catch (e) {}
+                            showNotification('Payment cancelled or closed.', 'error');
+                            // Re-render projects and files to show pay button again
+                            if (typeof renderProjects === 'function') renderProjects();
+                            if (typeof showFiles === 'function') showFiles(projectId);
+                        }
+                    }
+                };
+                if (!window.Razorpay) {
+                    showNotification('Razorpay SDK not loaded.', 'error');
+                    return;
+                }
+                try {
+                    const rzp = new window.Razorpay(options);
+                    rzp.open();
+                } catch (e) {
+                    showNotification('Error opening Razorpay: ' + e.message, 'error');
+                    console.error('Razorpay open error:', e);
+                }
+            } catch (error) {
+                showNotification('Failed to initiate payment: ' + error.message, 'error');
+                console.error('payQuote error:', error);
+            }
+        }
+
+        // Add deleteProject function
+        async function deleteProject(projectId) {
+            if (!confirm('Are you sure you want to delete this project? It will be moved to Project History.')) return;
+            try {
+                const res = await fetch('/api/delete-project', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ project_id: projectId })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showNotification('Project moved to history.', 'success');
+                    renderProjects();
+                } else {
+                    // Show detailed error message if available
+                    const errorMessage = data.message || data.error || 'Failed to delete project';
+                    showNotification(errorMessage, 'error');
+                }
+            } catch (err) {
+                showNotification('Failed to delete project', 'error');
+            }
+        }
+
+        // Add submitProjectQuote function
+        async function submitProjectQuote(projectId) {
+            try {
+                const submitBtn = document.getElementById(`submit-quote-btn-${projectId}`);
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+                }
+
+                const res = await fetch('/api/submit-configured-project-quote', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ project_id: projectId })
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    showNotification('Quote submitted successfully! Status updated to "Uploaded".', 'success');
+                    // Refresh the projects list to show updated status
+                    renderProjects();
+                } else {
+                    showNotification(data.error || 'Failed to submit quote', 'error');
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Quote';
+                    }
+                }
+            } catch (err) {
+                showNotification('Failed to submit quote: ' + err.message, 'error');
+                const submitBtn = document.getElementById(`submit-quote-btn-${projectId}`);
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Quote';
+                }
+            }
+        }
+
+        function showTab(tab) {
+            document.getElementById('tab-active').classList.remove('active');
+            document.getElementById('tab-history').classList.remove('active');
+            document.getElementById('active-projects-section').style.display = 'none';
+            document.getElementById('project-history-section').style.display = 'none';
+            if (tab === 'active') {
+                document.getElementById('tab-active').classList.add('active');
+                document.getElementById('active-projects-section').style.display = '';
+                renderProjects();
+            } else {
+                document.getElementById('tab-history').classList.add('active');
+                document.getElementById('project-history-section').style.display = '';
+                renderProjectHistory();
+            }
+        }
+
+        async function renderProjectHistory() {
+            const grid = document.getElementById('history-grid');
+            grid.innerHTML = '<div class="text-gray-400">Loading...</div>';
+            try {
+                const res = await fetch('/api/project-history');
+                const data = await res.json();
+                if (data.projects && data.projects.length > 0) {
+                    grid.innerHTML = data.projects.map(getHistoryCard).join('');
+                } else {
+                    grid.innerHTML = '<div class="text-gray-400">No deleted projects.</div>';
+                }
+            } catch (err) {
+                grid.innerHTML = '<div class="text-red-400">Failed to load project history.</div>';
+            }
+        }
+
+        function getHistoryCard(project) {
+            // Map purpose from database value (show only 'functional' or 'ideal' as is)
+            let purposeDisplay = project.purpose === 'functional' ? 'Functional Prototype' : (project.purpose === 'ideal' ? 'Ideal Part' : project.purpose);
+            let detailsHtml = `
+                <p><span class="text-white text-xs">Project ID:</span> <span class="text-xs">${project.project_id}</span></p>
+                <p><span class="text-white text-xs">Purpose:</span> <span class="text-xs">${purposeDisplay}</span></p>
+                <p><span class="text-white text-xs">Files:</span> <span class="text-xs">${project.file_count}</span></p>
+                <p><span class="text-white text-xs">Amount:</span> <span class="text-xs">₹${project.amount !== undefined && project.amount !== null ? project.amount : 0}</span></p>
+                <p><span class="text-white text-xs">Deleted:</span> <span class="text-xs">${project.deleted_at ? project.deleted_at.split('T')[0] : '-'}</span></p>
+            `;
+            let buttonsHtml = `
+                <button onclick="showProjectFiles('${project.project_id}')" class="professional-btn flex-1 justify-center text-xs bg-blue-600 hover:bg-blue-700 py-1 px-2" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border-color: #3b82f6; color: #fff;">
+                    <i class="fas fa-history"></i> History
+                </button>
+                <button onclick="restoreProject('${project.project_id}')" class="professional-btn flex-1 justify-center text-xs bg-green-600 hover:bg-green-700 py-1 px-2" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-color: #10b981; color: #fff;">
+                    <i class="fas fa-undo"></i> Restore
+                </button>
+                <button onclick="hardDeleteProject('${project.project_id}')" class="delete-btn flex-1 justify-center text-xs py-1 px-2">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            `;
+            return `
+                <div class="card p-4 rounded-lg" data-project-id="${project.project_id}">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" class="project-checkbox-history" value="${project.project_id}" onchange="updateHistorySelectionButtons()">
+                            <h3 class="text-base font-bold">${project.project_name}</h3>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-red-400 font-semibold text-xs">Deleted</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1 text-xs text-gray-400 mb-3">
+                        ${detailsHtml}
+                    </div>
+                    <div class="flex space-x-1">
+                        ${buttonsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function restoreProject(projectId) {
+            if (!confirm('Restore this project?')) return;
+            try {
+                const res = await fetch('/api/restore-project', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ project_id: projectId })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showNotification('Project restored.', 'success');
+                    renderProjectHistory();
+                } else {
+                    showNotification(data.error || 'Failed to restore project', 'error');
+                }
+            } catch (err) {
+                showNotification('Failed to restore project', 'error');
+            }
+        }
+
+        async function hardDeleteProject(projectId) {
+            if (!confirm('Permanently delete this project? This cannot be undone.')) return;
+            try {
+                const res = await fetch('/api/hard-delete-project', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ project_id: projectId })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showNotification('Project permanently deleted.', 'success');
+                    renderProjectHistory();
+                } else {
+                    showNotification(data.error || 'Failed to delete project', 'error');
+                }
+            } catch (err) {
+                showNotification('Failed to delete project', 'error');
+            }
+        }
+
+        async function showProjectActionHistory(projectId) {
+            try {
+                const res = await fetch(`/api/project-action-history/${projectId}`);
+                const data = await res.json();
+                
+                if (data.history) {
+                    const modal = document.createElement('div');
+                    modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                    modal.innerHTML = `
+                        <div class="bg-gray-800 rounded-lg max-w-4xl w-full mx-4 max-h-[80vh] overflow-y-auto">
+                            <div class="flex justify-between items-center p-6 border-b border-gray-700">
+                                <h2 class="text-xl font-bold text-white">Project Action History - ${projectId}</h2>
+                                <button onclick="this.closest('.fixed').remove()" class="text-gray-400 hover:text-white">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="p-6">
+                                ${data.history.length > 0 ? `
+                                    <div class="space-y-4">
+                                        ${data.history.map(record => `
+                                            <div class="bg-gray-700 rounded-lg p-4">
+                                                <div class="flex justify-between items-start mb-2">
+                                                    <div class="flex items-center space-x-2">
+                                                        <span class="inline-block w-3 h-3 rounded-full ${getActionColor(record.action)}"></span>
+                                                        <span class="font-semibold text-white capitalize">${record.action.replace('_', ' ')}</span>
+                                                    </div>
+                                                    <span class="text-gray-400 text-sm">${new Date(record.created_at).toLocaleString()}</span>
+                                                </div>
+                                                ${record.old_status && record.new_status ? `
+                                                    <p class="text-gray-300 text-sm mb-1">Status: ${record.old_status} → ${record.new_status}</p>
+                                                ` : ''}
+                                                ${record.description ? `
+                                                    <p class="text-gray-300 text-sm mb-1">${record.description}</p>
+                                                ` : ''}
+                                                <p class="text-gray-400 text-xs">By: ${record.performed_by_name || record.performed_by}</p>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : '<p class="text-gray-400">No action history found for this project.</p>'}
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(modal);
+                } else {
+                    showNotification(data.error || 'Failed to load project history', 'error');
+                }
+            } catch (err) {
+                showNotification('Failed to load project history', 'error');
+            }
+        }
+
+        function getActionColor(action) {
+            const colors = {
+                'created': 'bg-green-500',
+                'updated': 'bg-blue-500',
+                'quoted': 'bg-yellow-500',
+                'approved': 'bg-green-500',
+                'rejected': 'bg-red-500',
+                'printing': 'bg-purple-500',
+                'completed': 'bg-green-600',
+                'delivered': 'bg-green-700',
+                'cancelled': 'bg-red-600',
+                'deleted': 'bg-red-500',
+                'restored': 'bg-green-500',
+                'permanently_deleted': 'bg-red-700'
+            };
+            return colors[action] || 'bg-gray-500';
+        }
+
+        // Load saved theme on page load
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (savedTheme === 'dark') {
+                body.classList.remove('light-theme');
+                if (themeIcon) themeIcon.className = 'fas fa-sun';
+            } else {
+                body.classList.add('light-theme');
+                if (themeIcon) themeIcon.className = 'fas fa-moon';
+            }
+        }
+        
+        // Toggle theme function
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (body.classList.contains('light-theme')) {
+                body.classList.remove('light-theme');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+                themeIcon.className = 'fas fa-moon';
+            }
+        }
+        
+        // Bulk Selection Functions for Active Projects
+        function toggleSelectAllActive() {
+            const selectAll = document.getElementById('selectAllActive');
+            const checkboxes = document.querySelectorAll('.project-checkbox-active');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAll.checked;
+            });
+            
+            updateActiveSelectionButtons();
+        }
+        
+        function updateActiveSelectionButtons() {
+            const checkboxes = document.querySelectorAll('.project-checkbox-active');
+            const checkedBoxes = document.querySelectorAll('.project-checkbox-active:checked');
+            const deleteBtn = document.getElementById('deleteSelectedActiveBtn');
+            const selectAllCheckbox = document.getElementById('selectAllActive');
+            
+            // Show/hide delete button based on selection
+            if (checkedBoxes.length > 0) {
+                deleteBtn.style.display = 'inline-flex';
+                deleteBtn.textContent = `Delete Selected (${checkedBoxes.length})`;
+            } else {
+                deleteBtn.style.display = 'none';
+            }
+            
+            // Update select all checkbox state
+            if (checkedBoxes.length === 0) {
+                selectAllCheckbox.indeterminate = false;
+                selectAllCheckbox.checked = false;
+            } else if (checkedBoxes.length === checkboxes.length) {
+                selectAllCheckbox.indeterminate = false;
+                selectAllCheckbox.checked = true;
+            } else {
+                selectAllCheckbox.indeterminate = true;
+                selectAllCheckbox.checked = false;
+            }
+        }
+        
+        async function deleteSelectedActiveProjects() {
+            const checkedBoxes = document.querySelectorAll('.project-checkbox-active:checked');
+            if (checkedBoxes.length === 0) {
+                showNotification('No projects selected', 'error');
+                return;
+            }
+            
+            const projectIds = Array.from(checkedBoxes).map(cb => cb.value);
+            const confirmMessage = `Are you sure you want to delete ${projectIds.length} project(s)? They will be moved to Project History.`;
+            
+            if (!confirm(confirmMessage)) return;
+            
+            try {
+                const deleteBtn = document.getElementById('deleteSelectedActiveBtn');
+                deleteBtn.disabled = true;
+                deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
+                
+                const promises = projectIds.map(projectId => 
+                    fetch('/api/delete-project', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ project_id: projectId })
+                    }).then(res => res.json())
+                );
+                
+                const results = await Promise.all(promises);
+                const successCount = results.filter(r => r.success).length;
+                const failCount = results.length - successCount;
+                
+                if (successCount > 0) {
+                    showNotification(`${successCount} project(s) moved to history${failCount > 0 ? `, ${failCount} failed` : ''}`, 'success');
+                    renderProjects();
+                    // Reset selection
+                    document.getElementById('selectAllActive').checked = false;
+                    updateActiveSelectionButtons();
+                } else {
+                    showNotification('Failed to delete projects', 'error');
+                }
+            } catch (err) {
+                showNotification('Failed to delete projects: ' + err.message, 'error');
+            } finally {
+                const deleteBtn = document.getElementById('deleteSelectedActiveBtn');
+                deleteBtn.disabled = false;
+                deleteBtn.innerHTML = '<i class="fas fa-trash"></i> Delete Selected';
+            }
+        }
+        
+        // Bulk Selection Functions for Project History
+        function toggleSelectAllHistory() {
+            const selectAll = document.getElementById('selectAllHistory');
+            const checkboxes = document.querySelectorAll('.project-checkbox-history');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAll.checked;
+            });
+            
+            updateHistorySelectionButtons();
+        }
+        
+        function updateHistorySelectionButtons() {
+            const checkboxes = document.querySelectorAll('.project-checkbox-history');
+            const checkedBoxes = document.querySelectorAll('.project-checkbox-history:checked');
+            const deleteBtn = document.getElementById('deleteSelectedHistoryBtn');
+            const restoreBtn = document.getElementById('restoreSelectedBtn');
+            const selectAllCheckbox = document.getElementById('selectAllHistory');
+            
+            // Show/hide buttons based on selection
+            if (checkedBoxes.length > 0) {
+                deleteBtn.style.display = 'inline-flex';
+                restoreBtn.style.display = 'inline-flex';
+                deleteBtn.innerHTML = `<i class="fas fa-trash"></i> Permanently Delete Selected (${checkedBoxes.length})`;
+                restoreBtn.innerHTML = `<i class="fas fa-undo"></i> Restore Selected (${checkedBoxes.length})`;
+            } else {
+                deleteBtn.style.display = 'none';
+                restoreBtn.style.display = 'none';
+            }
+            
+            // Update select all checkbox state
+            if (checkedBoxes.length === 0) {
+                selectAllCheckbox.indeterminate = false;
+                selectAllCheckbox.checked = false;
+            } else if (checkedBoxes.length === checkboxes.length) {
+                selectAllCheckbox.indeterminate = false;
+                selectAllCheckbox.checked = true;
+            } else {
+                selectAllCheckbox.indeterminate = true;
+                selectAllCheckbox.checked = false;
+            }
+        }
+        
+        async function deleteSelectedHistoryProjects() {
+            const checkedBoxes = document.querySelectorAll('.project-checkbox-history:checked');
+            if (checkedBoxes.length === 0) {
+                showNotification('No projects selected', 'error');
+                return;
+            }
+            
+            const projectIds = Array.from(checkedBoxes).map(cb => cb.value);
+            const confirmMessage = `Are you sure you want to permanently delete ${projectIds.length} project(s)? This cannot be undone.`;
+            
+            if (!confirm(confirmMessage)) return;
+            
+            try {
+                const deleteBtn = document.getElementById('deleteSelectedHistoryBtn');
+                deleteBtn.disabled = true;
+                deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
+                
+                const promises = projectIds.map(projectId => 
+                    fetch('/api/hard-delete-project', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ project_id: projectId })
+                    }).then(res => res.json())
+                );
+                
+                const results = await Promise.all(promises);
+                const successCount = results.filter(r => r.success).length;
+                const failCount = results.length - successCount;
+                
+                if (successCount > 0) {
+                    showNotification(`${successCount} project(s) permanently deleted${failCount > 0 ? `, ${failCount} failed` : ''}`, 'success');
+                    renderProjectHistory();
+                    // Reset selection
+                    document.getElementById('selectAllHistory').checked = false;
+                    updateHistorySelectionButtons();
+                } else {
+                    showNotification('Failed to delete projects', 'error');
+                }
+            } catch (err) {
+                showNotification('Failed to delete projects: ' + err.message, 'error');
+            } finally {
+                const deleteBtn = document.getElementById('deleteSelectedHistoryBtn');
+                deleteBtn.disabled = false;
+                deleteBtn.innerHTML = '<i class="fas fa-trash"></i> Permanently Delete Selected';
+            }
+        }
+        
+        async function restoreSelectedProjects() {
+            const checkedBoxes = document.querySelectorAll('.project-checkbox-history:checked');
+            if (checkedBoxes.length === 0) {
+                showNotification('No projects selected', 'error');
+                return;
+            }
+            
+            const projectIds = Array.from(checkedBoxes).map(cb => cb.value);
+            const confirmMessage = `Are you sure you want to restore ${projectIds.length} project(s)?`;
+            
+            if (!confirm(confirmMessage)) return;
+            
+            try {
+                const restoreBtn = document.getElementById('restoreSelectedBtn');
+                restoreBtn.disabled = true;
+                restoreBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Restoring...';
+                
+                const promises = projectIds.map(projectId => 
+                    fetch('/api/restore-project', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ project_id: projectId })
+                    }).then(res => res.json())
+                );
+                
+                const results = await Promise.all(promises);
+                const successCount = results.filter(r => r.success).length;
+                const failCount = results.length - successCount;
+                
+                if (successCount > 0) {
+                    showNotification(`${successCount} project(s) restored${failCount > 0 ? `, ${failCount} failed` : ''}`, 'success');
+                    renderProjectHistory();
+                    // Reset selection
+                    document.getElementById('selectAllHistory').checked = false;
+                    updateHistorySelectionButtons();
+                } else {
+                    showNotification('Failed to restore projects', 'error');
+                }
+            } catch (err) {
+                showNotification('Failed to restore projects: ' + err.message, 'error');
+            } finally {
+                const restoreBtn = document.getElementById('restoreSelectedBtn');
+                restoreBtn.disabled = false;
+                restoreBtn.innerHTML = '<i class="fas fa-undo"></i> Restore Selected';
+            }
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            showTab('active');
+            const statusFilter = document.getElementById('statusFilter');
+            if (statusFilter) {
+                statusFilter.addEventListener('change', () => {
+                    renderProjects();
+                });
+            }
+            document.querySelectorAll('.accept-quote-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const projectId = button.dataset.projectId;
+                    acceptQuote(projectId);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
